@@ -81,13 +81,13 @@ public final class ProjectionRenderer {
             main.removeCallbacks(bindTimeout);
             guard(() -> {
                 if (!PROJECTION.equals(binder.getInterfaceDescriptor())) throw new IllegalStateException("Maps projection protocol changed");
-                Object reference = field(binder, "a");
+                Object reference = field(binder, MapsAbi.n("bepc.a"));
                 if (!(reference instanceof WeakReference)) throw new IllegalStateException("Maps native service must run in the adapter process");
                 controller = ((WeakReference<?>) reference).get();
                 if (controller == null) throw new IllegalStateException("Maps native projection controller is unavailable");
                 // This private connection is entirely inside Maps. The exported adapter validates
                 // the external host first; the original service remains restricted to our own UID.
-                controller.getClass().getField("H").setInt(controller, Process.myUid());
+                controller.getClass().getField(MapsAbi.n("besr.H")).setInt(controller, Process.myUid());
                 Parcel request = Parcel.obtain(), reply = Parcel.obtain();
                 try {
                     request.writeInterfaceToken(PROJECTION);
@@ -177,7 +177,7 @@ public final class ProjectionRenderer {
         DebugLog.log("new intent action=" + (value == null ? null : value.getAction()) + " scheme=" + (value == null || value.getData() == null ? null : value.getData().getScheme()));
         guard(() -> {
             intent = nativeIntent(value);
-            if (created) call(field(controller, "J"), "C", new Class<?>[]{Intent.class}, intent);
+            if (created) call(field(controller, MapsAbi.n("besr.J")), MapsAbi.n("beno.C"), new Class<?>[]{Intent.class}, intent);
         });
     }
     public void configurationChanged(Configuration value) {
@@ -185,11 +185,11 @@ public final class ProjectionRenderer {
         configuration = created ? canvasConfiguration(value,nativeWidth,nativeHeight,nativeDpi) : new Configuration(value);
         guard(() -> {
             if (created) {
-                controller.getClass().getField("o").set(controller, configuration);
-                call(controller, "v", new Class<?>[0]);
-                call(controller, "t", new Class<?>[]{android.content.res.Resources.class}, service.getResources());
-                Object activity = field(controller, "J");
-                if (activity != null) call(activity, "b", new Class<?>[]{Configuration.class}, configuration);
+                controller.getClass().getField(MapsAbi.n("besr.o")).set(controller, configuration);
+                call(controller, MapsAbi.n("besr.v"), new Class<?>[0]);
+                call(controller, MapsAbi.n("besr.t"), new Class<?>[]{android.content.res.Resources.class}, service.getResources());
+                Object activity = field(controller, MapsAbi.n("besr.J"));
+                if (activity != null) call(activity, MapsAbi.n("lus.b"), new Class<?>[]{Configuration.class}, configuration);
                 attachControls();
             }
         });
@@ -220,11 +220,11 @@ public final class ProjectionRenderer {
         if (!created || controller == null) return;
         Rect insets = insets(nativeWidth, nativeHeight);
         if (insets.equals(appliedInsets)) return;
-        Object presentation = field(controller, "k");
+        Object presentation = field(controller, MapsAbi.n("besr.k"));
         if (presentation == null) return;
-        ((Rect) controller.getClass().getField("v").get(controller)).set(insets);
-        call(presentation, "A", new Class<?>[]{Rect.class}, insets);
-        if (surface != null && surface.isValid()) controller.getClass().getField("C").set(controller, drawing(nativeWidth, nativeHeight, nativeDpi));
+        ((Rect) controller.getClass().getField(MapsAbi.n("besr.v")).get(controller)).set(insets);
+        call(presentation, MapsAbi.n("bete.A"), new Class<?>[]{Rect.class}, insets);
+        if (surface != null && surface.isValid()) controller.getClass().getField(MapsAbi.n("besr.C")).set(controller, drawing(nativeWidth, nativeHeight, nativeDpi));
         appliedInsets = new Rect(insets);
         DebugLog.log("insets applied " + insets.toShortString() + " canvas=" + nativeWidth + "x" + nativeHeight);
     }
@@ -244,12 +244,12 @@ public final class ProjectionRenderer {
 
     private void resizeCanvas(int w,int h,int density) throws Exception {
         finishTouch();
-        Object holder=field(field(controller,"k"),"j");
-        Object target=field(holder,"b");
+        Object holder=field(field(controller,MapsAbi.n("besr.k")),MapsAbi.n("bete.j"));
+        Object target=field(holder,MapsAbi.n("besz.b"));
         if(!(target instanceof VirtualDisplay))throw new IllegalStateException("Maps virtual display ABI changed");
         // Resize the existing display/window, including while a host keyboard is
         // open. Recreating the activity would invalidate its native editor.
-        controller.getClass().getField("C").set(controller,drawing(w,h,density));
+        controller.getClass().getField(MapsAbi.n("besr.C")).set(controller,drawing(w,h,density));
         ((VirtualDisplay)target).resize(w,h,density);
         nativeWidth=w;nativeHeight=h;nativeDpi=density;
         Configuration updated=canvasConfiguration(configuration,w,h,density);
@@ -369,9 +369,9 @@ public final class ProjectionRenderer {
     private void showSurface() throws Exception {
         if (controller == null || surface == null || !surface.isValid() || intent == null) return;
         if (created) {
-            Object holder = field(field(controller,"k"),"j");
-            call(holder, "f", new Class<?>[]{Surface.class}, surface);
-            controller.getClass().getField("C").set(controller, drawing(nativeWidth, nativeHeight, nativeDpi));
+            Object holder = field(field(controller,MapsAbi.n("besr.k")),MapsAbi.n("bete.j"));
+            call(holder, MapsAbi.n("besz.f"), new Class<?>[]{Surface.class}, surface);
+            controller.getClass().getField(MapsAbi.n("besr.C")).set(controller, drawing(nativeWidth, nativeHeight, nativeDpi));
             applyAreas();
             attachControls();
             if(resumed)telemetrySurface(decor());
@@ -382,7 +382,7 @@ public final class ProjectionRenderer {
         Object display = type("com.google.android.gms.car.display.CarDisplayId").getConstructor(int.class).newInstance(0);
         Object region = type("com.google.android.gms.car.display.CarRegionId").getConstructor(int.class, display.getClass()).newInstance(0, display);
         Bundle state = restoredUiState();
-        call(controller, "o", new Class<?>[]{region.getClass(), drawing.getClass(), Intent.class, Configuration.class, Bundle.class}, region, drawing, intent, configuration, state);
+        call(controller, MapsAbi.n("besr.o"), new Class<?>[]{region.getClass(), drawing.getClass(), Intent.class, Configuration.class, Bundle.class}, region, drawing, intent, configuration, state);
         initialUiState = null;
         nativeWidth = width; nativeHeight = height; nativeDpi = dpi;
         created = true;
@@ -403,15 +403,15 @@ public final class ProjectionRenderer {
         return type("com.google.android.gms.car.DrawingSpec").getConstructor(int.class, int.class, int.class, Surface.class, Rect.class, int.class, int.class, Bundle.class)
                 .newInstance(w, h, density, surface, insets(w, h), 0, 0, new Bundle());
     }
-    private void lifecycle(int state) throws Exception { call(controller, "m", new Class<?>[]{int.class, boolean.class}, state, false); }
+    private void lifecycle(int state) throws Exception { call(controller, MapsAbi.n("besr.m"), new Class<?>[]{int.class, boolean.class}, state, false); }
     private void detachSurface() throws Exception {
         telemetrySurface(null);
         finishTouch();
         if (controller != null && created) {
             // Maps' original VirtualDisplay holder can change its output without destroying
             // the Presentation/window. Destroying it here invalidates IProxyInputConnection.
-            Object holder = field(field(controller,"k"),"j");
-            call(holder, "f", new Class<?>[]{Surface.class}, new Object[]{null});
+            Object holder = field(field(controller,MapsAbi.n("besr.k")),MapsAbi.n("bete.j"));
+            call(holder, MapsAbi.n("besz.f"), new Class<?>[]{Surface.class}, new Object[]{null});
         }
         if (surface != null) surface.release();
         surface = null;
@@ -424,9 +424,9 @@ public final class ProjectionRenderer {
             // The native STOP transition saves J.e(Bundle) into n. Pull it before
             // DESTROY clears native fields; its Binder callback may arrive later.
             lifecycle(2);
-            UI_STATES.save(uiStateLease, (Bundle) field(controller, "n"));
+            UI_STATES.save(uiStateLease, (Bundle) field(controller, MapsAbi.n("besr.n")));
             lifecycle(0);
-            call(controller, "k", new Class<?>[0]);
+            call(controller, MapsAbi.n("besr.k"), new Class<?>[0]);
         }
         created = false;
         nativeWidth = nativeHeight = nativeDpi = 0;
@@ -452,9 +452,9 @@ public final class ProjectionRenderer {
     }
     private View decor() throws Exception {
         if (!created || controller == null) return null;
-        Object presentation = field(controller, "k");
+        Object presentation = field(controller, MapsAbi.n("besr.k"));
         if (presentation == null) return null;
-        Method method = presentation.getClass().getMethod("f");
+        Method method = presentation.getClass().getMethod(MapsAbi.n("bete.f"));
         Window window = (Window) method.invoke(presentation);
         return window == null ? null : window.getDecorView();
     }

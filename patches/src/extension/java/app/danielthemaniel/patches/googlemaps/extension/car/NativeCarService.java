@@ -317,9 +317,8 @@ public final class NativeCarService extends Service {
                     data -> data.writeStrongBinder(new SurfaceBinder(session)));
             if(session.failure==null){
                 // Host-side trip guidance is optional: the native renderer already draws
-                // the map and turn cards on the car surface. On Maps 26.44 the Dagger path
-                // NativeGuidance reflects through (rI/rJ/bR, blkt/blku) was renamed, so a
-                // failure here must not take the whole car session down with it.
+                // the map and turn cards on the car surface. If Maps' guidance holder isn't
+                // up yet (or a build changed it), that must not take the car session down.
                 try{
                     session.guidance=new NativeGuidance(this,main,snapshot->navigation(session,snapshot),
                             error->android.util.Log.w("MapsNativeCar","Native guidance stopped",error));

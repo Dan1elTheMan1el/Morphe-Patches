@@ -35,7 +35,7 @@ public final class NativeCarNavigationSession implements AutoCloseable {
                 // Its external onTransact Google-host check remains entirely unchanged.
                 // Maps 26.44 renamed 26.43's provider binder `lur` to `lvp`
                 // (CarNavigationProviderService -> lvt.onBind returns lvt.b:Llvp;).
-                Class<?> type = context.getClassLoader().loadClass("lvp");
+                Class<?> type = context.getClassLoader().loadClass(MapsAbi.n("lvp"));
                 if (binder == null || binder.getClass() != type || !(binder instanceof Binder))
                     throw new SecurityException("Maps navigation provider is not local");
                 provider = new LocalProvider(binder);
@@ -100,7 +100,7 @@ public final class NativeCarNavigationSession implements AutoCloseable {
 
         LocalProvider(IBinder binder) throws Exception {
             this.binder = binder;
-            dispatch = binder.getClass().getDeclaredMethod("y", int.class, Parcel.class, Parcel.class);
+            dispatch = binder.getClass().getDeclaredMethod(MapsAbi.n("lvp.y"), int.class, Parcel.class, Parcel.class);
             dispatch.setAccessible(true);
         }
 
