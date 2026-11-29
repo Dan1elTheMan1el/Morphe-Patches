@@ -64,6 +64,8 @@ public final class Flipbook {
         final Object originalEntity;
         String clip;
         long clipStart;
+        String pending; // clip asked for but not yet held long enough to switch to
+        long pendingSince;
         Object shown; // frame model whose entity the main model currently points at; null = original
 
         Book(Map<String, Clip> clips, Object originalEntity, String clip) {
@@ -188,7 +190,18 @@ public final class Flipbook {
         return books.containsKey(model) ? clipNames : Collections.emptyList();
     }
 
-    /** j(name): the renderer picks a clip (repeatedly; only a change restarts it). */
+    /**
+     * How long a different clip must stay asked for before Ditto switches to it. On the phone, GPS speed
+     * jitters around the renderer's moving/standing threshold, so it flips between drive and idle every
+     * few frames; each flip restarts a clip, which looks jumpy. Idle needs the longest hold.
+     */
+    private static long holdMs(String from, String to) {
+        if ("start".equals(to) || "arrive".equals(to)) return 0; // one-off events: play right away
+        if ("idle".equals(to) || "idle".equals(from)) return 1500;
+        return 400; // drive <-> turns
+    }
+
+    /** j(name): the renderer picks a clip (repeatedly; only a change held long enough switches). */
     public static void clip(Object model, String name) {
         Book book = books.get(model);
         if (book == null || name == null) return;
@@ -202,10 +215,32 @@ public final class Flipbook {
                     }
                 }
             }
-            if (pick == null || pick.equals(book.clip)) return;
-            book.clip = pick;
-            book.clipStart = SystemClock.uptimeMillis();
+            if (pick == null) return;
+            long now = SystemClock.uptimeMillis();
+            if (pick.equals(book.clip)) {
+                book.pending = null; // the current clip is wanted again: drop the switch
+                return;
+            }
+            if (!pick.equals(book.pending)) {
+                book.pending = pick;
+                book.pendingSince = now;
+            }
+            commit(book, now);
         }
+    }
+
+    /** Switches to the pending clip once it has been asked for long enough. Caller holds the book. */
+    private static void commit(Book book, long now) {
+        if (book.pending == null) return;
+        // A one-off clip (start, arrive) plays to its end before anything replaces it.
+        Clip current = book.clips.get(book.clip);
+        if (current != null && !current.loop
+            && (now - book.clipStart) * current.fps / 1000f < current.frames.length) return;
+        if (now - book.pendingSince < holdMs(book.clip, book.pending)) return;
+        Log.i(TAG, "clip " + book.clip + " -> " + book.pending);
+        book.clip = book.pending;
+        book.clipStart = now;
+        book.pending = null;
     }
 
     /** Start of c(): point the model at the frame due now. */
@@ -213,9 +248,11 @@ public final class Flipbook {
         Book book = books.get(model);
         if (book == null) return;
         synchronized (book) {
+            long now = SystemClock.uptimeMillis();
+            commit(book, now); // in case the renderer stopped repeating its pick
             Clip clip = book.clips.get(book.clip);
             if (clip == null) return;
-            long elapsed = SystemClock.uptimeMillis() - book.clipStart;
+            long elapsed = now - book.clipStart;
             int n = clip.frames.length;
             int index = (int) (elapsed * clip.fps / 1000f);
             index = clip.loop ? index % n : Math.min(index, n - 1);
