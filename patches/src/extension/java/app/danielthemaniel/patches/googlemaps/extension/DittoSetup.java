@@ -67,6 +67,11 @@ public final class DittoSetup {
     private static boolean shownThisProcess;
     private static Dialog dialog;
 
+    /** Whether the setup dialog is on screen (other first-launch prompts wait for it). */
+    static boolean showing() {
+        return dialog != null;
+    }
+
     /** Start of the main activity's onResume(). */
     public static void onResume(Activity activity) {
         try {
