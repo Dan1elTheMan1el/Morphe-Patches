@@ -1,3 +1,9 @@
+## [1.10.0-dev.6](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.5...v1.10.0-dev.6) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** 26.47 support ([ef6ad9c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/ef6ad9c83e4e1ad16a2f5d2770fd7357377ebc7f))
+
 ## [1.10.0-dev.5](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.4...v1.10.0-dev.5) (2026-11-29)
 
 ### 🐛 Bug Fixes
