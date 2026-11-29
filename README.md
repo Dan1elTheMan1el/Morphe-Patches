@@ -57,7 +57,28 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.10.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.10.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;37 patches total
+> **[v1.10.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.10.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;38 patches total
+<details>
+<summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2026.42.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Account switcher](#account-switcher) | Keeps multiple accounts signed in. Long-press your profile picture in the tab bar, or use the button under Add Friends, to switch accounts or add another. |  |
+| [Live chat reconnect](#live-chat-reconnect) | Keeps chats updating live: reconnects the real-time message connection when it drops (e.g. after the app was in the background) and restores the chat's subscriptions. |  |
+| [Map post age filter](#map-post-age-filter) | Adds a filter button on the map to only show posts from the past 24 hours, 12 hours, hour or 10 minutes. |  |
+| [Material You Theme](#material-you-theme) | Uses Android 12+ wallpaper-derived Material You colors throughout Campfire, with a dark theme that follows the system. Keeps success/warning/danger and game-brand colors. |  |
+| [Open game links directly](#open-game-links-directly) | Opens Pokémon GO (and other game) links straight in the game instead of going through the AppsFlyer OneLink redirect page. |  |
+| [Skip external link dialog](#skip-external-link-dialog) | Opens external links right away instead of asking for confirmation first. |  |
+| [microG-RE support (Google sign-in)](#microg-re-support-google-sign-in) | Routes Google Play Services to MicroG-RE (app.revanced.android.gms) so Google sign-in and push notifications work on the re-signed app. Install MicroG-RE, add your account there and enable Cloud Messaging. |  |
+
+</details>
+
 <details>
 <summary>📦 Instagram&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -179,26 +200,6 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 | [Hide ads and clutter fixes](#hide-ads-and-clutter-fixes) | Fixes Dutch App Patches' "Hide ads and clutter": the Explore feed ("Local vibe") opening instead of hiding, and Ask Maps staying on. Patch in the same run. |  |
 | [Navigation vehicle in all travel modes](#navigation-vehicle-in-all-travel-modes) | Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, by bike, two-wheeler or taxi too, instead of the plain arrow. |  |
 | [Show all map icons while navigating](#show-all-map-icons-while-navigating) | Keeps place icons (restaurants, shops, gas stations) and your pins (Home, Work, saved places, Find Hub people) on the map during navigation, on the phone and in Android Auto. |  |
-
-</details>
-
-<details>
-<summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 2026.42.1 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Live chat reconnect](#live-chat-reconnect) | Keeps chats updating live: reconnects the real-time message connection when it drops (e.g. after the app was in the background) and restores the chat's subscriptions. |  |
-| [Map post age filter](#map-post-age-filter) | Adds a filter button on the map to only show posts from the past 24 hours, 12 hours, hour or 10 minutes. |  |
-| [Material You Theme](#material-you-theme) | Uses Android 12+ wallpaper-derived Material You colors throughout Campfire, with a dark theme that follows the system. Keeps success/warning/danger and game-brand colors. |  |
-| [Open game links directly](#open-game-links-directly) | Opens Pokémon GO (and other game) links straight in the game instead of going through the AppsFlyer OneLink redirect page. |  |
-| [Skip external link dialog](#skip-external-link-dialog) | Opens external links right away instead of asking for confirmation first. |  |
-| [microG-RE support (Google sign-in)](#microg-re-support-google-sign-in) | Routes Google Play Services to MicroG-RE (app.revanced.android.gms) so Google sign-in and push notifications work on the re-signed app. Install MicroG-RE, add your account there and enable Cloud Messaging. |  |
 
 </details>
 

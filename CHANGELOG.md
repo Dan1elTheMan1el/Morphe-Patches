@@ -1,3 +1,9 @@
+## [1.10.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.3...v1.10.0-dev.4) (2026-11-29)
+
+### ✨ New Features
+
+* **Campfire:** Added account switcher menu (long press or open profile) ([4a70d7a](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/4a70d7a00a094d942574660789645d18a8b7cae5))
+
 ## [1.10.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.2...v1.10.0-dev.3) (2026-11-27)
 
 ### 🐛 Bug Fixes
