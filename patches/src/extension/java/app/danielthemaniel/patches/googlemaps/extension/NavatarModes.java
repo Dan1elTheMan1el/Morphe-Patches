@@ -12,7 +12,7 @@ package app.danielthemaniel.patches.googlemaps.extension;
 public final class NavatarModes {
     private NavatarModes() {}
 
-    private static final String[] MODES = {"WALK", "BICYCLE", "TWO_WHEELER", "BIKESHARING", "TAXI", "TAXICAB"};
+    private static final String[] MODES = {"WALK", "BICYCLE", "TWO_WHEELER", "BIKESHARING", "TAXI", "TAXICAB", "TRANSIT", "MIXED"};
 
     /** Travel modes in {@link #MODES} count as DRIVE for picking the navigation marker. */
     public static Object travel(Object travelMode) {

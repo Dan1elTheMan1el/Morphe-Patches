@@ -45,6 +45,12 @@ public final class FindHubOnCar {
     /** The car map's generators (weak, identity), and those of them switched on now. */
     private static final Set<Object> carGenerators = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Set<Object> shown = Collections.newSetFromMap(new WeakHashMap<>());
+    /**
+     * Phone generators whose pins Maps is hiding because a route is drawn. Maps hides its own people
+     * layer then too, so while "Show all map icons while navigating" keeps the pins up, these generators
+     * get the people as well. Once Maps shows its pins again, its own people layer is back and they leave.
+     */
+    private static final Set<Object> routeGenerators = Collections.newSetFromMap(new WeakHashMap<>());
     /** Our items last handed to each generator, so the next list replaces them instead of piling up. */
     private static final Map<Object, Set<Object>> ours = new WeakHashMap<>();
     /** Items by person/position/name/photo: unchanged people keep the same item between redraws. */
@@ -100,6 +106,48 @@ public final class FindHubOnCar {
             }
         } catch (Throwable t) {
             Log.w(TAG, "car controller", t);
+        }
+    }
+
+    /**
+     * From the start of a personal-place controller's show/hide toggle, with what Maps asked for, before
+     * "Show all map icons while navigating" forces it to show. Maps asks to hide while a route is drawn.
+     */
+    public static void mapsShows(Object controller, boolean show) {
+        try {
+            final Object generator = generatorOf(controller);
+            if (generator == null) return;
+            synchronized (carGenerators) {
+                if (carGenerators.contains(generator)) return; // the car's always has the people
+            }
+            boolean changed;
+            synchronized (routeGenerators) {
+                changed = show ? routeGenerators.remove(generator) : routeGenerators.add(generator);
+            }
+            if (!changed) return;
+            if (show) {
+                synchronized (shown) {
+                    shown.remove(generator);
+                }
+                main.post(FindHubOnCar::updatePolling);
+                main.post(() -> {
+                    try {
+                        redraw(generator); // without the people: Maps' own layer has them again
+                    } catch (Throwable t) {
+                        Log.w(TAG, "redraw", t);
+                    }
+                });
+            } else {
+                synchronized (shown) {
+                    shown.add(generator);
+                }
+                main.post(FindHubOnCar::updatePolling);
+                refresh();
+                main.removeCallbacks(tick);
+                main.postDelayed(tick, TICK_MS);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "route toggle", t);
         }
     }
 
@@ -207,10 +255,14 @@ public final class FindHubOnCar {
     // Drawing and polling
     // ---------------------------------------------------------------------------------------------
 
+    /** Whether this generator gets the people: the car's, or the phone's while a route hides Maps' people. */
     private static boolean isCar(Object generator) {
         if (generator == null) return false;
         synchronized (carGenerators) {
-            return carGenerators.contains(generator);
+            if (carGenerators.contains(generator)) return true;
+        }
+        synchronized (routeGenerators) {
+            return routeGenerators.contains(generator);
         }
     }
 

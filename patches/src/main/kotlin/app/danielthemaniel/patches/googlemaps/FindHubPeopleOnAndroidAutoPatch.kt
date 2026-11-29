@@ -122,7 +122,8 @@ internal val googleMapsExtensionPatch = bytecodePatch {
 val findHubPeopleOnCarPatch = bytecodePatch(
     name = "Find Hub people on Android Auto",
     description = "Shows the people sharing their location with you on the Android Auto map, with their " +
-        "profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen.",
+        "profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen. " +
+        "With \"Show all map icons while navigating\", they also stay on the phone map during navigation.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GOOGLE_MAPS)

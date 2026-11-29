@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
+private const val FIND_HUB = "Lapp/danielthemaniel/patches/googlemaps/extension/FindHubOnCar;"
 private const val NAV_ICONS = "Lapp/danielthemaniel/patches/googlemaps/extension/NavIcons;"
 
 /** In the converter of Maps' client map-style enum ("VersatileMapStyle"), the same in 26.44 and 26.47. */
@@ -28,7 +29,11 @@ private const val STYLE_ENUM_MARKER = "Can not convert VersatileMapStyle: "
  *  - Your pins (Home, Work, saved places, and the Find Hub people from this bundle): the personal-place
  *    controller is hidden whenever a route is drawn. Its show/hide toggle now always shows.
  *
- * Patches run in name order: this one sorts after Dutch App Patches' "Offline saved places", which hooks
+ *  - Find Hub people on the phone: Maps draws them with their own layer, which it also hides on a route.
+ *    The toggle tells the Find Hub patch what Maps asked for, and while Maps hides the phone's pins its
+ *    pin generator draws the people too, the way the car's does.
+ *
+ * Patches run in name order: this one sorts after bearinmind's "Offline saved places", which hooks
  * the same toggle, so its "show" is decided before their hook reads it.
  */
 @Suppress("unused")
@@ -78,7 +83,15 @@ val showMapIconsWhileNavigatingPatch = bytecodePatch(
             it.name == labels.controllerToggle && it.returnType == "V" &&
                 it.parameterTypes.map(CharSequence::toString) == listOf("Z")
         } ?: throw PatchException("${labels.controller} has no show/hide toggle")
-        toggle.addInstructions(0, "const/16 p1, 0x1")
+        // What Maps asked for goes to Find Hub first: while it hides pins for a route, its people layer is
+        // hidden too, so the phone's pins take the people over (no-op without the Find Hub patch).
+        toggle.addInstructions(
+            0,
+            """
+                invoke-static/range { p0 .. p1 }, $FIND_HUB->mapsShows(Ljava/lang/Object;Z)V
+                const/16 p1, 0x1
+            """,
+        )
     }
 }
 

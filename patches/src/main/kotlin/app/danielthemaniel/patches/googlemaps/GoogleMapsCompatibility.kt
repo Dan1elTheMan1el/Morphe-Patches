@@ -9,8 +9,8 @@ import app.morphe.patcher.patch.Compatibility
  * the map-label classes structurally; the location-sharing classes come from a per-build table
  * (MapsBuild), matched against the APK at patch time, so another build fails with a PatchException.
  *
- * Meant to be patched in the same run as the Dutch App Patches (nl-morphe-patches) Maps bundle, whose
- * "Native navigation for any Android Auto host" puts Maps' own car map on the head unit.
+ * Meant to be patched in the same run as the bearinmind patches Maps bundle. "Native navigation for
+ * Android Auto" (26.44.06 only) puts Maps' own car map on the head unit.
  */
 internal val COMPATIBILITY_GOOGLE_MAPS = Compatibility(
     name = "Google Maps",
@@ -19,6 +19,17 @@ internal val COMPATIBILITY_GOOGLE_MAPS = Compatibility(
     appIconColor = 0x34A853,
     targets = listOf(
         AppTarget(version = "26.47.00.1022347503", versionCode = 1068892333),
+        AppTarget(version = "26.44.06.1006895251", versionCode = 1068856906),
+    ),
+)
+
+/** Patches that hard-code 26.44.06's obfuscated names (the native Android Auto port). */
+internal val COMPATIBILITY_GOOGLE_MAPS_26_44 = Compatibility(
+    name = "Google Maps",
+    packageName = "com.google.android.apps.maps",
+    apkFileType = ApkFileType.APK,
+    appIconColor = 0x34A853,
+    targets = listOf(
         AppTarget(version = "26.44.06.1006895251", versionCode = 1068856906),
     ),
 )

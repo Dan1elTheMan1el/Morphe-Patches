@@ -24,14 +24,14 @@ private const val EXT = "Lapp/danielthemaniel/patches/googlemaps/extension/Navat
  *  - am(route, travel) -> boolean: may the 3D vehicle be used (DRIVE: a vehicle is picked and the route
  *    allows it; BICYCLE / TWO_WHEELER: server flag; others: never). Found as the only (L, travel)Z method
  *    of the same class that switches on the travel mode's ordinal().
- * Both get a prologue that swaps walking, cycling, two-wheeler and taxi for DRIVE, so those modes use the
+ * Both get a prologue that swaps walking, cycling, two-wheeler, taxi and transit for DRIVE, so those modes use the
  * vehicle picked for driving.
  */
 @Suppress("unused")
 val navatarAllTravelModesPatch = bytecodePatch(
     name = "Navigation vehicle in all travel modes",
     description = "Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, " +
-        "by bike, two-wheeler or taxi too, instead of the plain arrow.",
+        "by bike, two-wheeler, taxi or transit too, instead of the plain arrow.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GOOGLE_MAPS)
