@@ -57,7 +57,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.10.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.10.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;38 patches total
+> **[v1.10.0-dev.5](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.10.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
 <details>
 <summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -185,7 +185,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 </details>
 
 <details>
-<summary>📦 Google Maps&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 Google Maps&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -196,9 +196,10 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Ditto navigation vehicle](#ditto-navigation-vehicle) | Adds an animated Ditto to the 3D vehicles you can pick for navigation. On first launch, Maps opens the Pokémon X/Y Ditto model page (The Models Resource) in an in-app browser; tap download once and Maps builds Ditto from it. Then pick him while navigating (tap the arrow). |  |
-| [Find Hub people on Android Auto](#find-hub-people-on-android-auto) | Shows the people sharing their location with you on the Android Auto map, with their profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen. | • Photo pin size |
-| [Hide ads and clutter fixes](#hide-ads-and-clutter-fixes) | Fixes Dutch App Patches' "Hide ads and clutter": the Explore feed ("Local vibe") opening instead of hiding, and Ask Maps staying on. Patch in the same run. |  |
-| [Navigation vehicle in all travel modes](#navigation-vehicle-in-all-travel-modes) | Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, by bike, two-wheeler or taxi too, instead of the plain arrow. |  |
+| [Find Hub people on Android Auto](#find-hub-people-on-android-auto) | Shows the people sharing their location with you on the Android Auto map, with their profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen. With "Show all map icons while navigating", they also stay on the phone map during navigation. | • Photo pin size |
+| [Native navigation for Android Auto](#native-navigation-for-android-auto) | 26.44.06 only. Shows this patched Maps' own live map on Android Auto (and Gearslip / DriveDeck) with standard navigation controls, instead of the stock Maps app. Use with bearinmind's "Bypass Play Services checks", which stops Android Auto's signature check from crashing a re-signed Maps. |  |
+| [Navigation vehicle in all travel modes](#navigation-vehicle-in-all-travel-modes) | Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, by bike, two-wheeler, taxi or transit too, instead of the plain arrow. |  |
+| [Pokémon GO auto-catcher stats](#pok-mon-go-auto-catcher-stats) | Shows your Pokémon GO auto-catcher's catches, spins and runaways in a small box like the speedometer, with a connection dot, on the phone and on Android Auto. Needs notification access, which Maps asks for on first launch. |  |
 | [Show all map icons while navigating](#show-all-map-icons-while-navigating) | Keeps place icons (restaurants, shops, gas stations) and your pins (Home, Work, saved places, Find Hub people) on the map during navigation, on the phone and in Android Auto. |  |
 
 </details>

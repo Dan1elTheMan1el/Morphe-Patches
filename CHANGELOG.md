@@ -1,3 +1,14 @@
+## [1.10.0-dev.5](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.4...v1.10.0-dev.5) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** Fix Ditto animation stutter on AA ([f1474fd](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/f1474fd0e3838fb10fc63f7e1c841b0249567c67))
+
+### ✨ New Features
+
+* **Google Maps:** Dropped reliance on Dutch patches and switching to accommodate bearinminds patches. Credits to Dutch patches for AA support. ([21f1981](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/21f1981f59ea2b41e6f6413a531be5c2dd656e61))
+* **Google Maps:** Show Pokemon GO Plus session statistics live on maps and car display ([8cd0f8b](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8cd0f8b61276a5df658a372a85ba3bf9fc023bc8))
+
 ## [1.10.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0-dev.3...v1.10.0-dev.4) (2026-11-29)
 
 ### ✨ New Features
