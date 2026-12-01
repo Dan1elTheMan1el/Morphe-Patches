@@ -1,3 +1,10 @@
+## [1.10.2-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.1...v1.10.2-dev.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **DeFit++:** Better auto stop implementation ([b9e43ed](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/b9e43ed2a7013f5e37a07d0527cb1e3d40046ba5))
+* **Google Maps:** Uncap AA fps when not moving ([d3c45f1](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/d3c45f12e0dd3855e43a32179f0013fe712f8b81))
+
 ## [1.10.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0...v1.10.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
