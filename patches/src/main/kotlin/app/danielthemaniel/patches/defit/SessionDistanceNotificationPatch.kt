@@ -1,7 +1,8 @@
 package app.danielthemaniel.patches.defit
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -34,7 +35,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodRefere
  * Google Fit rather than estimated from elapsed time.
  */
 @Suppress("unused")
-val sessionDistanceNotificationPatch = bytecodePatch(
+val sessionDistanceNotificationPatch = patch(
     name = "Session Distance Notification",
     description = "Shows the total distance added during the current sync session in the persistent notification.",
     default = true,

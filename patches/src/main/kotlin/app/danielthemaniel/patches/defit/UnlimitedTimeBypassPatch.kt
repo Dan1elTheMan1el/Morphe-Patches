@@ -1,8 +1,9 @@
 package app.danielthemaniel.patches.defit
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
 
 /**
@@ -22,7 +23,7 @@ import org.w3c.dom.Element
  * Applied as a hidden dependency of the bypass so the readout is never hidden
  * while active time is still a real, depleting limit.
  */
-private val hideAdTimeUiPatch = resourcePatch {
+private val hideAdTimeUiPatch = patch {
     compatibleWith(COMPATIBILITY_DEFIT)
 
     execute {
@@ -74,7 +75,7 @@ private val hideAdTimeUiPatch = resourcePatch {
  * presence of MainActivity.updateUIAdTime distinguishes it from 0.8.2a
  * without relying on APK version metadata inside the execute block.
  */
-val unlimitedTimeBypassPatch = bytecodePatch(
+val unlimitedTimeBypassPatch = patch(
     name = "Unlimited Time Bypass",
     description = "Removes DeFit's active-time limit entirely so sync never expires and the time-remaining readout stops counting down, then hides the ad-time UI. Only the on/off sync switch matters.",
     default = true,
