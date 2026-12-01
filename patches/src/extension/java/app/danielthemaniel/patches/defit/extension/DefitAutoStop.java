@@ -1,9 +1,13 @@
 package app.danielthemaniel.patches.defit.extension;
 
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -38,6 +42,10 @@ public final class DefitAutoStop {
     private static final String NOTIFICATION_SERVICE =
         "com.googlefit.tester.NotificationService";
 
+    // One-shot "done" notification shown after auto-stop fires.
+    private static final String DONE_CHANNEL_ID = "defit_autostop_done";
+    private static final int DONE_NOTIFICATION_ID = 0xDEF17;
+
     private DefitAutoStop() {}
 
     private static SharedPreferences prefs(Context ctx) {
@@ -65,7 +73,18 @@ public final class DefitAutoStop {
     }
 
     private static String formatKm(float km) {
-        return (km == Math.rint(km)) ? String.valueOf((int) km) : String.valueOf(km);
+        float r = Math.round(km * 100f) / 100f;
+        if (r == Math.rint(r)) {
+            return String.valueOf((int) r);
+        }
+        String s = String.format("%.2f", r);
+        while (s.endsWith("0")) {
+            s = s.substring(0, s.length() - 1);
+        }
+        if (s.endsWith(".")) {
+            s = s.substring(0, s.length() - 1);
+        }
+        return s;
     }
 
     /**
@@ -121,7 +140,8 @@ public final class DefitAutoStop {
 
     /**
      * Polled while syncing. If a target is set and the session distance has
-     * reached it, turn sync off the same way the sync switch does.
+     * reached it, turn sync off the same way the sync switch does, then show a
+     * one-shot "walking x km done" notification.
      */
     public static void enforce(Context ctx) {
         try {
@@ -135,19 +155,58 @@ public final class DefitAutoStop {
                 return;
             }
 
+            int keyId = resId(ctx, SYNC_STATUS_KEY, "string");
+            SharedPreferences appPrefs =
+                ctx.getSharedPreferences(ctx.getPackageName(), Context.MODE_PRIVATE);
+
+            // If sync is already off, this session has already been stopped --
+            // don't stop or notify a second time (enforce can be polled again in
+            // the brief window before the service actually dies).
+            if (keyId != 0 && !appPrefs.getBoolean(ctx.getString(keyId), false)) {
+                return;
+            }
+
             // Flip DeFit's own sync flag off (alarm/worker gate on this), then
             // drop the foreground service, mirroring a manual switch-off.
-            int keyId = resId(ctx, SYNC_STATUS_KEY, "string");
             if (keyId != 0) {
-                ctx.getSharedPreferences(ctx.getPackageName(), Context.MODE_PRIVATE)
-                    .edit()
-                    .putBoolean(ctx.getString(keyId), false)
-                    .apply();
+                appPrefs.edit().putBoolean(ctx.getString(keyId), false).apply();
             }
             try {
                 ctx.stopService(new Intent(ctx, Class.forName(NOTIFICATION_SERVICE)));
             } catch (Throwable ignored) {
             }
+
+            showDoneNotification(ctx, meters / 1000f);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Posts a one-shot "Walking x km done" notification after auto-stop. */
+    private static void showDoneNotification(Context ctx, float km) {
+        try {
+            NotificationManager nm = (NotificationManager)
+                ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) {
+                return;
+            }
+
+            Notification.Builder builder;
+            if (Build.VERSION.SDK_INT >= 26) {
+                nm.createNotificationChannel(new NotificationChannel(
+                    DONE_CHANNEL_ID,
+                    "Auto-stop",
+                    NotificationManager.IMPORTANCE_DEFAULT));
+                builder = new Notification.Builder(ctx, DONE_CHANNEL_ID);
+            } else {
+                builder = new Notification.Builder(ctx);
+            }
+
+            builder.setContentTitle("DeFit")
+                .setContentText("Walking " + formatKm(km) + " km done")
+                .setSmallIcon(ctx.getApplicationInfo().icon)
+                .setAutoCancel(true);
+
+            nm.notify(DONE_NOTIFICATION_ID, builder.build());
         } catch (Throwable ignored) {
         }
     }
