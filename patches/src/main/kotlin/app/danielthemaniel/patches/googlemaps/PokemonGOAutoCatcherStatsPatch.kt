@@ -2,8 +2,10 @@ package app.danielthemaniel.patches.googlemaps
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import org.w3c.dom.Element
 
@@ -12,7 +14,7 @@ private const val LISTENER = "app.danielthemaniel.patches.googlemaps.extension.G
 private const val OVERLAY = "Lapp/danielthemaniel/patches/googlemaps/extension/GoPlusOverlay;"
 
 /** Declares the notification listener that reads Pokémon GO's auto-catcher notification. */
-private val autoCatcherListenerManifestPatch = resourcePatch {
+private val autoCatcherListenerManifestPatch = patch {
     execute {
         document("AndroidManifest.xml").use { doc ->
             val application = doc.getElementsByTagName("application").item(0) as Element
@@ -58,7 +60,7 @@ private val autoCatcherListenerManifestPatch = resourcePatch {
  *  - Android Auto: the native car renderer passes Maps' car screen to GoPlusOverlay.carSurface.
  */
 @Suppress("unused")
-val pokemonGoAutoCatcherStatsPatch = bytecodePatch(
+val pokemonGoAutoCatcherStatsPatch = patch(
     name = "Pokémon GO auto-catcher stats",
     description = "Shows your Pokémon GO auto-catcher's catches, spins and runaways in a small box like the " +
         "speedometer, with a connection dot, on the phone and on Android Auto. Needs notification access, " +

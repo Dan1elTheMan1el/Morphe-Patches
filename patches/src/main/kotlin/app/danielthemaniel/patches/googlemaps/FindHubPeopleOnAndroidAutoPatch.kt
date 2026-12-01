@@ -2,10 +2,12 @@ package app.danielthemaniel.patches.googlemaps
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.intOption
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -94,7 +96,7 @@ private var LATLNG = ""
 private const val CAR_LABELS_TRACE = "MapManager.onCreate() - personal place labels"
 private const val GENERATOR_TRACE = "PersonalPlaceLabelGenerator.onUpdateLabels"
 
-internal val googleMapsExtensionPatch = bytecodePatch {
+internal val googleMapsExtensionPatch = patch {
     compatibleWith(COMPATIBILITY_GOOGLE_MAPS)
     extendWith("extensions/googlemaps.dex")
     execute { }
@@ -119,7 +121,7 @@ internal val googleMapsExtensionPatch = bytecodePatch {
  *    location-sharing layer does while it is shown, so the pins move with the phone screen off.
  */
 @Suppress("unused")
-val findHubPeopleOnCarPatch = bytecodePatch(
+val findHubPeopleOnCarPatch = patch(
     name = "Find Hub people on Android Auto",
     description = "Shows the people sharing their location with you on the Android Auto map, with their " +
         "profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen. " +
@@ -157,7 +159,7 @@ val findHubPeopleOnCarPatch = bytecodePatch(
  * label (type 22). That constant becomes [size]. Its register is overwritten right after the call, so
  * nothing else sees the change.
  */
-private fun BytecodePatchContext.resizePhotoPins(size: Int) {
+private fun resizePhotoPins(size: Int) {
     if (size !in 32..512) throw PatchException("photo pin size must be 32-512 px, not $size")
     if (size == 80) return
     class Site(val type: String, val method: Method, val constIndex: Int, val register: Int)
@@ -202,7 +204,7 @@ private fun publicFlags(flags: Int) =
     flags and (AccessFlags.PRIVATE.value or AccessFlags.PROTECTED.value).inv() or AccessFlags.PUBLIC.value
 
 /** Makes [type] public, and its listed (non-private) methods and fields, for the extension's bridges. */
-private fun BytecodePatchContext.open(type: String, methods: Set<String> = emptySet(), fields: Set<String> = emptySet()) {
+private fun open(type: String, methods: Set<String> = emptySet(), fields: Set<String> = emptySet()) {
     val c = mutableClassDefBy(type)
     c.accessFlags = publicFlags(c.accessFlags)
     c.methods.filter { it.name in methods }.forEach {
@@ -212,14 +214,14 @@ private fun BytecodePatchContext.open(type: String, methods: Set<String> = empty
     c.fields.filter { it.name in fields }.forEach { it.accessFlags = publicFlags(it.accessFlags) }
 }
 
-private fun BytecodePatchContext.requireMethod(type: String, name: String, parameters: List<String>, returnType: String) {
+private fun requireMethod(type: String, name: String, parameters: List<String>, returnType: String) {
     val c = classDefByOrNull(type) ?: throw PatchException("$type not found")
     if (c.methods.none { it.name == name && params(it) == parameters && it.returnType == returnType }) {
         throw PatchException("$type->$name(${parameters.joinToString("")})$returnType not found")
     }
 }
 
-private fun BytecodePatchContext.requireField(type: String, name: String, fieldType: String) {
+private fun requireField(type: String, name: String, fieldType: String) {
     val c = classDefByOrNull(type) ?: throw PatchException("$type not found")
     if (c.fields.none { it.name == name && it.type == fieldType }) {
         throw PatchException("$type->$name:$fieldType not found")
@@ -241,7 +243,7 @@ private fun MutableMethod.beforeReturns(smali: String) {
  * Picks the build whose updater, share and locator classes have the expected members. Obfuscated names
  * are reused across builds, so a class merely existing proves nothing; these three together do.
  */
-private fun BytecodePatchContext.selectMapsBuild() {
+private fun selectMapsBuild() {
     fun matches(b: MapsBuild): Boolean {
         val updater = classDefByOrNull(b.updater) ?: return false
         val share = classDefByOrNull(b.share) ?: return false
@@ -269,7 +271,7 @@ private fun BytecodePatchContext.selectMapsBuild() {
     LATLNG = build.latLng
 }
 
-private fun BytecodePatchContext.checkPinnedLocationSharing() {
+private fun checkPinnedLocationSharing() {
     requireMethod(STORE, "f", listOf(OPTIONAL, STORE_VALUE), "V")
     requireMethod(OPTIONAL, "i", emptyList(), "Z")
     requireMethod(OPTIONAL, "d", emptyList(), OBJECT)
@@ -295,7 +297,7 @@ private fun BytecodePatchContext.checkPinnedLocationSharing() {
     }
 }
 
-private fun BytecodePatchContext.classDefForStrings(vararg strings: String): com.android.tools.smali.dexlib2.iface.ClassDef {
+private fun classDefForStrings(vararg strings: String): com.android.tools.smali.dexlib2.iface.ClassDef {
     val found = mutableListOf<com.android.tools.smali.dexlib2.iface.ClassDef>()
     classDefForEach { c ->
         val all = c.methods.flatMap { m -> m.implementation?.instructions?.mapNotNull { (it.ref() as? StringReference)?.string } ?: emptyList() }.toSet()
@@ -304,7 +306,7 @@ private fun BytecodePatchContext.classDefForStrings(vararg strings: String): com
     return found.singleOrNull() ?: throw PatchException("expected one class with ${strings.toList()}, found ${found.map { it.type }}")
 }
 
-private fun BytecodePatchContext.hookLocationSharing() {
+private fun hookLocationSharing() {
     open(STORE, methods = setOf("f"))
     open(PEOPLE_STATE, methods = setOf("d"))
     open(SHOWN_PEOPLE, fields = setOf("c"))
@@ -345,7 +347,7 @@ internal class Labels(
     val controllerToggle: String,
 )
 
-internal fun BytecodePatchContext.resolveLabelGenerator(): Labels {
+internal fun resolveLabelGenerator(): Labels {
     val generators = mutableListOf<String>()
     classDefForEach { c ->
         if (c.methods.any { m -> m.implementation?.instructions?.any { (it.ref() as? StringReference)?.string == GENERATOR_TRACE } == true }) {
@@ -439,7 +441,7 @@ internal fun BytecodePatchContext.resolveLabelGenerator(): Labels {
 }
 
 /** Tags the car MapManager's personal-place controller, right before it creates (turns on) its generator. */
-private fun BytecodePatchContext.hookCarController(labels: Labels) {
+private fun hookCarController(labels: Labels) {
     var hooked = 0
     val managers = mutableListOf<String>()
     classDefForEach { c ->
@@ -488,7 +490,7 @@ private fun BytecodePatchContext.hookCarController(labels: Labels) {
 }
 
 /** The generator's place setter adds the people; its switch tells us when the car map is up; dtmRefresh redraws. */
-private fun BytecodePatchContext.hookGenerator(labels: Labels) {
+private fun hookGenerator(labels: Labels) {
     val generator = mutableClassDefBy(labels.generator)
     generator.methods.single { it.name == labels.setter && params(it) == listOf(IMMUTABLE_LIST) && it.returnType == "V" }
         .addInstructions(
@@ -539,7 +541,7 @@ private class PlaceItems(
     val infoDescriptor: String,
 )
 
-private fun BytecodePatchContext.resolvePlaceItems(): PlaceItems {
+private fun resolvePlaceItems(): PlaceItems {
     fun isEnum(type: String) = classDefByOrNull(type)?.superclass == "Ljava/lang/Enum;"
     fun enumNames(type: String) = classDefByOrNull(type)?.methods?.firstOrNull { it.name == "<clinit>" }?.implementation
         ?.instructions?.mapNotNull { (it.ref() as? StringReference)?.string }?.toSet().orEmpty()
@@ -601,7 +603,7 @@ private fun BytecodePatchContext.resolvePlaceItems(): PlaceItems {
 // Extension stubs, rewritten against the resolved classes
 // ------------------------------------------------------------------------------------------------
 
-private fun BytecodePatchContext.writeBridges(labels: Labels, items: PlaceItems) {
+private fun writeBridges(labels: Labels, items: PlaceItems) {
     val extension = mutableClassDefBy(EXT)
     fun replace(name: String, parameters: List<String>, returnType: String, registers: Int, smali: String) {
         val stub = extension.methods.singleOrNull { it.name == name && params(it) == parameters && it.returnType == returnType }
