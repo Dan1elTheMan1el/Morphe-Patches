@@ -1,3 +1,9 @@
+## [1.11.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.2-dev.1...v1.11.0-dev.1) (2026-12-01)
+
+### ✨ New Features
+
+* **DeFit++:** Receive notification when auto stop fires ([4883c90](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/4883c90d920df7d408f5ce66dcd3751446fce58f))
+
 ## [1.10.2-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.1...v1.10.2-dev.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
