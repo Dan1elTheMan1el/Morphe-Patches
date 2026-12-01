@@ -1,8 +1,9 @@
 package app.danielthemaniel.patches.defit
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
 
 private const val EXTENSION =
@@ -20,7 +21,7 @@ private const val EXTENSION =
  * Ids (defit_autostop_switch / defit_autostop_km) are resolved at runtime by
  * the extension via getIdentifier, so no R reference is needed.
  */
-private val autoStopUiPatch = resourcePatch {
+private val autoStopUiPatch = patch {
     compatibleWith(COMPATIBILITY_DEFIT)
 
     execute {
@@ -106,7 +107,7 @@ private val autoStopUiPatch = resourcePatch {
  * sync-switch listener class and the notification refresh method name differ.
  */
 @Suppress("unused")
-val autoStopDistancePatch = bytecodePatch(
+val autoStopDistancePatch = patch(
     name = "Auto Stop After Distance",
     description = "Adds a toggle and a km field to the main screen that turn sync off automatically once the session reaches the set distance.",
     default = true,

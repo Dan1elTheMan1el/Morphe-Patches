@@ -4,10 +4,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -45,7 +48,7 @@ private const val SETTABLE_FUTURE = "Lcom/google/common/util/concurrent/Settable
  *    in an in-app browser offered from MapsActivity's onResume() (DittoSetup).
  */
 @Suppress("unused")
-val dittoNavatarPatch = bytecodePatch(
+val dittoNavatarPatch = patch(
     name = "Ditto navigation vehicle",
     description = "Adds an animated Ditto to the 3D vehicles you can pick for navigation. On first launch, Maps " +
         "opens the Pokémon X/Y Ditto model page (The Models Resource) in an in-app browser; tap download once and " +
@@ -209,7 +212,7 @@ val dittoNavatarPatch = bytecodePatch(
     }
 }
 
-private fun BytecodePatchContext.findLoaderClass(): ClassDef {
+private fun findLoaderClass(): ClassDef {
     val found = mutableListOf<ClassDef>()
     classDefForEach { c -> if (c.methods.any { it.calls(FBX_LOADER, "nativeLoadFbxModel") }) found += c }
     return found.singleOrNull() ?: throw PatchException("expected one navatar loader, found ${found.map { it.type }}")

@@ -2,16 +2,18 @@
 // Maps 26.44 in shuili1013/Maps-AA-AnyMode-Morphe and shipped in Homie-7/AA_Max (GPLv3).
 package app.danielthemaniel.patches.googlemaps
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
 private const val ORIGINAL = "com.google.android.apps.gmm.car.GmmCarProjectionService"
@@ -19,7 +21,7 @@ private const val LEGACY_PROVIDER = "com.google.android.apps.gmm.car.projected.s
 private const val ADAPTER = "app.danielthemaniel.patches.googlemaps.extension.car.NativeCarService"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
 
-private val nativeNavigationResources = resourcePatch {
+private val nativeNavigationResources = patch {
     execute {
         var descriptor: String? = null
         document("AndroidManifest.xml").use { doc ->
@@ -119,7 +121,7 @@ private val ABI_TABLES: List<Pair<String, Map<String, String>>> = listOf(
 private const val CAR = "Lapp/danielthemaniel/patches/googlemaps/extension/car"
 
 @Suppress("unused")
-val nativeCarNavigationPatch = bytecodePatch(
+val nativeCarNavigationPatch = patch(
     name = "Native navigation for Android Auto",
     description = "Shows this patched Maps' own live map on Android Auto (and Gearslip / DriveDeck) with standard " +
         "navigation controls, instead of the stock Maps app. Use with bearinmind's \"Bypass Play Services checks\", " +

@@ -1,9 +1,10 @@
 package app.danielthemaniel.patches.googlemaps
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -28,7 +29,7 @@ private const val EXT = "Lapp/danielthemaniel/patches/googlemaps/extension/Navat
  * vehicle picked for driving.
  */
 @Suppress("unused")
-val navatarAllTravelModesPatch = bytecodePatch(
+val navatarAllTravelModesPatch = patch(
     name = "Navigation vehicle in all travel modes",
     description = "Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, " +
         "by bike, two-wheeler, taxi or transit too, instead of the plain arrow.",
@@ -74,7 +75,7 @@ val navatarAllTravelModesPatch = bytecodePatch(
     }
 }
 
-private fun BytecodePatchContext.enumWith(vararg names: String): ClassDef {
+private fun enumWith(vararg names: String): ClassDef {
     val found = mutableListOf<ClassDef>()
     classDefForEach { c ->
         if (c.superclass != "Ljava/lang/Enum;") return@classDefForEach

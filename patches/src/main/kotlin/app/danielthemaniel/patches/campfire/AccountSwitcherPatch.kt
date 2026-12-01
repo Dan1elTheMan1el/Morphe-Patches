@@ -1,6 +1,7 @@
 package app.danielthemaniel.patches.campfire
 
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 
 private const val EXT = "Lapp/danielthemaniel/patches/campfire/extension/AccountSwitcher;"
 
@@ -11,7 +12,7 @@ private const val EXT = "Lapp/danielthemaniel/patches/campfire/extension/Account
  * script (see AccountSwitcher), so it also works on OTA web bundles.
  */
 @Suppress("unused")
-val accountSwitcherPatch = bytecodePatch(
+val accountSwitcherPatch = patch(
     name = "Account switcher",
     description = "Keeps multiple accounts signed in. Long-press your profile picture in the tab bar, " +
         "or use the button under Add Friends, to switch accounts or add another.",

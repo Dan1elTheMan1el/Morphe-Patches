@@ -2,7 +2,10 @@ package app.danielthemaniel.patches.googlemaps
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -37,7 +40,7 @@ private const val STYLE_ENUM_MARKER = "Can not convert VersatileMapStyle: "
  * the same toggle, so its "show" is decided before their hook reads it.
  */
 @Suppress("unused")
-val showMapIconsWhileNavigatingPatch = bytecodePatch(
+val showMapIconsWhileNavigatingPatch = patch(
     name = "Show all map icons while navigating",
     description = "Keeps place icons (restaurants, shops, gas stations) and your pins (Home, Work, saved places, " +
         "Find Hub people) on the map during navigation, on the phone and in Android Auto.",
