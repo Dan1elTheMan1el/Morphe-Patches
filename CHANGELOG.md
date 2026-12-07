@@ -1,3 +1,9 @@
+## [1.11.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** Fix two finger AA gestures ([fbe240b](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/fbe240be53abc10a3da797a445d9a641c1ab3e3b))
+
 ## [1.11.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.2-dev.1...v1.11.0-dev.1) (2026-12-01)
 
 ### ✨ New Features
