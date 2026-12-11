@@ -1,3 +1,22 @@
+## [1.11.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** Fix two finger AA gestures ([fbe240b](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/fbe240be53abc10a3da797a445d9a641c1ab3e3b))
+
+## [1.11.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.2-dev.1...v1.11.0-dev.1) (2026-12-01)
+
+### ✨ New Features
+
+* **DeFit++:** Receive notification when auto stop fires ([4883c90](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/4883c90d920df7d408f5ce66dcd3751446fce58f))
+
+## [1.10.2-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.1...v1.10.2-dev.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **DeFit++:** Better auto stop implementation ([b9e43ed](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/b9e43ed2a7013f5e37a07d0527cb1e3d40046ba5))
+* **Google Maps:** Uncap AA fps when not moving ([d3c45f1](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/d3c45f12e0dd3855e43a32179f0013fe712f8b81))
+
 ## [1.10.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.0...v1.10.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
