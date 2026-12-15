@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.0",
+  "version": "1.12.0-dev.1",
   "patches": [
     {
       "name": "Account switcher",
@@ -558,6 +558,38 @@
       ]
     },
     {
+      "name": "Fix Firebase init crash",
+      "description": "Initializes the default FirebaseApp at the start of Application.onCreate so the app doesn't crash on launch with \"Default FirebaseApp is not initialized\" once PairIP is bypassed. Idempotent — safe whether or not Firebase's own init provider ran.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Google Login Fix (microG-RE)",
       "description": "Fixes \"Authentication Failed\" after re-signing by routing Google Play Services to MicroG-RE (app.revanced.android.gms), which presents Raid Party's original signing certificate so Google issues a valid ID token. Install MicroG-RE and add your Google account there. Login only; no Facebook, no push/FCM.",
       "default": true,
@@ -735,6 +767,38 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You Dark Theme",
+      "description": "Recolors Crossplay dark and tinted to your wallpaper's Material You palette, by remapping every Compose color at the two Color() builders the whole app constructs colors through, and forces white status-bar icons to match. Requires Android 12+ for dynamic colors.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -955,6 +1019,38 @@
       "options": []
     },
     {
+      "name": "No Ads",
+      "description": "Disables the between-puzzle interstitial ads by forcing NYT's interstitial ad manager to report no ad available. The app's own built-in \"no ad\" path then runs, so no ad dialog is ever shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Open game links directly",
       "description": "Opens Pokémon GO (and other game) links straight in the game instead of going through the AppsFlyer OneLink redirect page.",
       "default": true,
@@ -985,6 +1081,38 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "PairIP bypass",
+      "description": "Neutralizes PairIP's Play-licensing check (the com.pairip.licensecheck family). checkLicense() becomes a no-op, so the app never binds to the licensing service and never shows the paywall/error screen or force-closes — required to run a modded build, and on microG/de-Googled devices where the stock check always fails. This build of Crossplay has no native PairIP VM, so nothing else needs touching.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }

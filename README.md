@@ -57,7 +57,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.11.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
+> **[v1.12.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.12.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;43 patches total
 <details>
 <summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -201,6 +201,24 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 | [Navigation vehicle in all travel modes](#navigation-vehicle-in-all-travel-modes) | Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, by bike, two-wheeler, taxi or transit too, instead of the plain arrow. |  |
 | [Pokémon GO auto-catcher stats](#pok-mon-go-auto-catcher-stats) | Shows your Pokémon GO auto-catcher's catches, spins and runaways in a small box like the speedometer, with a connection dot, on the phone and on Android Auto. Needs notification access, which Maps asks for on first launch. |  |
 | [Show all map icons while navigating](#show-all-map-icons-while-navigating) | Keeps place icons (restaurants, shops, gas stations) and your pins (Home, Work, saved places, Find Hub people) on the map during navigation, on the phone and in Android Auto. |  |
+
+</details>
+
+<details>
+<summary>📦 Crossplay - NYT Games&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.39.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Fix Firebase init crash](#fix-firebase-init-crash) | Initializes the default FirebaseApp at the start of Application.onCreate so the app doesn't crash on launch with "Default FirebaseApp is not initialized" once PairIP is bypassed. Idempotent — safe whether or not Firebase's own init provider ran. |  |
+| [Material You Dark Theme](#material-you-dark-theme) | Recolors Crossplay dark and tinted to your wallpaper's Material You palette, by remapping every Compose color at the two Color() builders the whole app constructs colors through, and forces white status-bar icons to match. Requires Android 12+ for dynamic colors. |  |
+| [No Ads](#no-ads) | Disables the between-puzzle interstitial ads by forcing NYT's interstitial ad manager to report no ad available. The app's own built-in "no ad" path then runs, so no ad dialog is ever shown. |  |
+| [PairIP bypass](#pairip-bypass) | Neutralizes PairIP's Play-licensing check (the com.pairip.licensecheck family). checkLicense() becomes a no-op, so the app never binds to the licensing service and never shows the paywall/error screen or force-closes — required to run a modded build, and on microG/de-Googled devices where the stock check always fails. This build of Crossplay has no native PairIP VM, so nothing else needs touching. |  |
 
 </details>
 

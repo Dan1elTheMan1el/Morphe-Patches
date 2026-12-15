@@ -1,3 +1,10 @@
+## [1.12.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0...v1.12.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **Crossplay:** Material You theme patch ([8300355](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8300355526303a05dcd9491cac1637c475097996))
+* **Crossplay:** No Ads Patch ([0ef8772](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/0ef8772db07615ddc2cd92513d30403c0a684a1e))
+
 ## [1.11.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.10.1...v1.11.0) (2026-12-11)
 
 ### 🐛 Bug Fixes
