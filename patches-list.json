@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0-dev.1",
+  "version": "1.12.0-dev.2",
   "patches": [
     {
       "name": "Account switcher",
@@ -739,6 +739,45 @@
     {
       "name": "Map post age filter",
       "description": "Adds a filter button on the map to only show posts from the past 24 hours, 12 hours, hour or 10 minutes.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nianticlabs.campfire",
+          "name": "Campfire",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#16BCF0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2026.42.1",
+              "versionCodes": {
+                "ARM64_V8A": 10219,
+                "ARMEABI_V7A": 10219,
+                "X86_64": 10219,
+                "X86": 10219
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mark up photos before posting",
+      "description": "Adds an edit button to catch cards and other shared photos, to draw, highlight, add arrows or text, or blur parts of the picture before posting it.",
       "default": true,
       "category": null,
       "compatiblePackages": [

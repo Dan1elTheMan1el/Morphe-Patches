@@ -1,3 +1,9 @@
+## [1.12.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-23)
+
+### ✨ New Features
+
+* **Campfire:** Edit catch posts before posting ([1540f89](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/1540f89636a4ac308968d2cec55a8b959b1e271b))
+
 ## [1.12.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0...v1.12.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
