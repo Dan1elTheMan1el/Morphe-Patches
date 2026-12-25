@@ -57,7 +57,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.12.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.12.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;45 patches total
+> **[v1.12.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;45 patches total
 <details>
 <summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
