@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.0",
+  "version": "1.12.0-dev.3",
   "patches": [
     {
       "name": "Account switcher",
@@ -257,6 +257,18 @@
           "appIconColor": "#FF0033",
           "signatures": null,
           "targets": [
+            {
+              "version": "21.35.448",
+              "versionCodes": {
+                "ARM64_V8A": 1561295329,
+                "ARMEABI_V7A": 1561295329,
+                "X86_64": 1561295329,
+                "X86": 1561295329
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "21.30.216",
               "versionCodes": {
@@ -558,8 +570,40 @@
       ]
     },
     {
+      "name": "Fix Firebase init crash",
+      "description": "Initializes the default FirebaseApp at the start of Application.onCreate so the app doesn't crash on launch with \"Default FirebaseApp is not initialized\" once PairIP is bypassed. Idempotent — safe whether or not Firebase's own init provider ran.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Google Login Fix (microG-RE)",
-      "description": "Fixes \"Authentication Failed\" after re-signing by routing Google Play Services to MicroG-RE (app.revanced.android.gms), which presents Raid Party's original signing certificate so Google issues a valid ID token. Install MicroG-RE and add your Google account there. Login only; no Facebook, no push/FCM.",
+      "description": "Fixes \"Authentication Failed\" after re-signing by routing Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms), which presents Raid Party's original signing certificate so Google issues a valid ID token. Install Morphe MicroG and add your Google account there. Login only; no Facebook, no push/FCM.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -622,8 +666,64 @@
       "options": []
     },
     {
+      "name": "Hide live stream replays",
+      "description": "Adds a setting to hide past live streams (\"Streamed … ago\") from the Subscriptions feed, under Morphe settings > Feed. Needs Morphe's YouTube patches, including \"Hide layout components\".",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.youtube",
+          "name": "YouTube",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": "#FF0033",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "21.35.448",
+              "versionCodes": {
+                "ARM64_V8A": 1561295329,
+                "ARMEABI_V7A": 1561295329,
+                "X86_64": 1561295329,
+                "X86": 1561295329
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.30.216",
+              "versionCodes": {
+                "ARM64_V8A": 1561187872,
+                "ARMEABI_V7A": 1561187872,
+                "X86_64": 1561187872,
+                "X86": 1561187872
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.20.405",
+              "versionCodes": {
+                "ARM64_V8A": 1561173354,
+                "ARMEABI_V7A": 1561173354,
+                "X86_64": 1561173354,
+                "X86": 1561173354
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Live chat reconnect",
-      "description": "Keeps chats updating live: reconnects the real-time message connection when it drops (e.g. after the app was in the background) and restores the chat's subscriptions.",
+      "description": "Shows new messages in an open chat without leaving and re-entering it: checks for new messages every few seconds and reconnects the real-time connection when it drops.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -735,6 +835,77 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mark up photos before posting",
+      "description": "Adds an edit button to catch cards and other shared photos, to draw, highlight, add arrows or text, or blur parts of the picture before posting it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nianticlabs.campfire",
+          "name": "Campfire",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#16BCF0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2026.42.1",
+              "versionCodes": {
+                "ARM64_V8A": 10219,
+                "ARMEABI_V7A": 10219,
+                "X86_64": 10219,
+                "X86": 10219
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You Dark Theme",
+      "description": "Recolors Crossplay dark and tinted to your wallpaper's Material You palette, by remapping every Compose color at the two Color() builders the whole app constructs colors through, and forces white status-bar icons to match. Requires Android 12+ for dynamic colors.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -955,6 +1126,38 @@
       "options": []
     },
     {
+      "name": "No Ads",
+      "description": "Disables the between-puzzle interstitial ads by forcing NYT's interstitial ad manager to report no ad available. The app's own built-in \"no ad\" path then runs, so no ad dialog is ever shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Open game links directly",
       "description": "Opens Pokémon GO (and other game) links straight in the game instead of going through the AppsFlyer OneLink redirect page.",
       "default": true,
@@ -985,6 +1188,38 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "PairIP bypass",
+      "description": "Neutralizes PairIP's Play-licensing check (the com.pairip.licensecheck family). checkLicense() becomes a no-op, so the app never binds to the licensing service and never shows the paywall/error screen or force-closes — required to run a modded build, and on microG/de-Googled devices where the stock check always fails. This build of Crossplay has no native PairIP VM, so nothing else needs touching.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.wordgame",
+          "name": "Crossplay - NYT Games",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#326891",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.39.0",
+              "versionCodes": {
+                "ARM64_V8A": 6826,
+                "ARMEABI_V7A": 6826,
+                "X86_64": 6826,
+                "X86": 6826
+              },
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -1446,7 +1681,7 @@
     },
     {
       "name": "microG-RE support (Google sign-in)",
-      "description": "Routes Google Play Services to MicroG-RE (app.revanced.android.gms) so Google sign-in and push notifications work on the re-signed app. Install MicroG-RE, add your account there and enable Cloud Messaging.",
+      "description": "Routes Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms) so Google sign-in and push notifications work on the re-signed app. Install Morphe MicroG, add your account there and enable Cloud Messaging.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1485,7 +1720,7 @@
     },
     {
       "name": "microG-RE support (Google sign-in)",
-      "description": "Routes Google Play Services to MicroG-RE (app.revanced.android.gms) and pins Poke Genie's legacy sign-in path so Google sign-in works on the re-signed app. Install MicroG-RE, add your account there. Minimal: no push/FCM.",
+      "description": "Routes Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms) and pins Poke Genie's legacy sign-in path so Google sign-in works on the re-signed app. Install Morphe MicroG, add your account there. Minimal: no push/FCM.",
       "default": true,
       "category": null,
       "compatiblePackages": [
