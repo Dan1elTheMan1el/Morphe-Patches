@@ -1,3 +1,17 @@
+## [1.12.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0-dev.2...v1.12.0-dev.3) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **Campfire:** Resume message check after app disconnect ([e793a9a](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/e793a9a5807bc21ea8539be774b2ca21f11252d8))
+* **Raid Party:** Morphe MicroG v8 support ([33bdac8](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/33bdac88c4060f77f4f8afe4862dfcb5722fa371))
+* **YouTube:** Potential lag fix ([61f8a2e](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/61f8a2ea36142fc49eb312fddc8a2ccb4387ce9a))
+
+### ✨ New Features
+
+* **Campfire:** Morphe MicroG v8 support ([7039157](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/7039157b887a7a8f5f1df2602e0e77b0b50ab0d4))
+* **Poke Genie:** Morphe MicroG v8 support ([c765263](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/c765263a92d4ba4b71f6bb921c2fbeb46a9a4f2d))
+* **YouTube:** Hide automatic Live Vods from subscription page ([1676572](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/16765722e23c0eff3a5a31099108d5ade2c82378))
+
 ## [1.12.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-23)
 
 ### ✨ New Features

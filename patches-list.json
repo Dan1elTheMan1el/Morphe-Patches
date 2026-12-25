@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0-dev.2",
+  "version": "1.12.0-dev.3",
   "patches": [
     {
       "name": "Account switcher",
@@ -257,6 +257,18 @@
           "appIconColor": "#FF0033",
           "signatures": null,
           "targets": [
+            {
+              "version": "21.35.448",
+              "versionCodes": {
+                "ARM64_V8A": 1561295329,
+                "ARMEABI_V7A": 1561295329,
+                "X86_64": 1561295329,
+                "X86": 1561295329
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "21.30.216",
               "versionCodes": {
@@ -591,7 +603,7 @@
     },
     {
       "name": "Google Login Fix (microG-RE)",
-      "description": "Fixes \"Authentication Failed\" after re-signing by routing Google Play Services to MicroG-RE (app.revanced.android.gms), which presents Raid Party's original signing certificate so Google issues a valid ID token. Install MicroG-RE and add your Google account there. Login only; no Facebook, no push/FCM.",
+      "description": "Fixes \"Authentication Failed\" after re-signing by routing Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms), which presents Raid Party's original signing certificate so Google issues a valid ID token. Install Morphe MicroG and add your Google account there. Login only; no Facebook, no push/FCM.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -654,8 +666,64 @@
       "options": []
     },
     {
+      "name": "Hide live stream replays",
+      "description": "Adds a setting to hide past live streams (\"Streamed … ago\") from the Subscriptions feed, under Morphe settings > Feed. Needs Morphe's YouTube patches, including \"Hide layout components\".",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.youtube",
+          "name": "YouTube",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": "#FF0033",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "21.35.448",
+              "versionCodes": {
+                "ARM64_V8A": 1561295329,
+                "ARMEABI_V7A": 1561295329,
+                "X86_64": 1561295329,
+                "X86": 1561295329
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.30.216",
+              "versionCodes": {
+                "ARM64_V8A": 1561187872,
+                "ARMEABI_V7A": 1561187872,
+                "X86_64": 1561187872,
+                "X86": 1561187872
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.20.405",
+              "versionCodes": {
+                "ARM64_V8A": 1561173354,
+                "ARMEABI_V7A": 1561173354,
+                "X86_64": 1561173354,
+                "X86": 1561173354
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Live chat reconnect",
-      "description": "Keeps chats updating live: reconnects the real-time message connection when it drops (e.g. after the app was in the background) and restores the chat's subscriptions.",
+      "description": "Shows new messages in an open chat without leaving and re-entering it: checks for new messages every few seconds and reconnects the real-time connection when it drops.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1613,7 +1681,7 @@
     },
     {
       "name": "microG-RE support (Google sign-in)",
-      "description": "Routes Google Play Services to MicroG-RE (app.revanced.android.gms) so Google sign-in and push notifications work on the re-signed app. Install MicroG-RE, add your account there and enable Cloud Messaging.",
+      "description": "Routes Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms) so Google sign-in and push notifications work on the re-signed app. Install Morphe MicroG, add your account there and enable Cloud Messaging.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1652,7 +1720,7 @@
     },
     {
       "name": "microG-RE support (Google sign-in)",
-      "description": "Routes Google Play Services to MicroG-RE (app.revanced.android.gms) and pins Poke Genie's legacy sign-in path so Google sign-in works on the re-signed app. Install MicroG-RE, add your account there. Minimal: no push/FCM.",
+      "description": "Routes Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms) and pins Poke Genie's legacy sign-in path so Google sign-in works on the re-signed app. Install Morphe MicroG, add your account there. Minimal: no push/FCM.",
       "default": true,
       "category": null,
       "compatiblePackages": [
