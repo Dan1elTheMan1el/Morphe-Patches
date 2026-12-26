@@ -1,3 +1,9 @@
+## [1.13.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **Apple Music:** Show pinned items in library ([964c940](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/964c940d2434cd00aa1acef8f9fd5e67da01a5fc))
+
 ## [1.13.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)
 
 ### ✨ New Features

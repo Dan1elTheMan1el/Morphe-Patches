@@ -57,7 +57,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.13.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.13.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
+> **[v1.13.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.13.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details>
 <summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
@@ -91,7 +91,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Android Auto lyrics](#android-auto-lyrics) | Adds an "Apple Music Lyrics" app to Android Auto that fills the car screen: scrolling lyrics on Apple Music's animated background, playback controls beside them, and your library and search. It is registered as a navigation app to get the full screen, but leaves Maps' directions running. Android Auto only shows it when the app is installed as if from Google Play (UnknownAuto). | • Keep the normal Apple Music app |
+| [Android Auto lyrics](#android-auto-lyrics) | Adds an "Apple Music Lyrics" app to Android Auto that fills the car screen: scrolling lyrics on Apple Music's animated background, playback controls beside them, and your pins, library and search. It is registered as a navigation app to get the full screen, but leaves Maps' directions running. Android Auto only shows it when the app is installed as if from Google Play (UnknownAuto). | • Keep the normal Apple Music app |
 
 </details>
 
