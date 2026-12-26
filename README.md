@@ -57,7 +57,7 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.12.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;45 patches total
+> **[v1.13.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/releases/tag/v1.13.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details>
 <summary>📦 Campfire&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
@@ -77,6 +77,21 @@ Right now, this repo supports **PokeRaid**, **DeFit**, and **Custom Keyboard Des
 | [Open game links directly](#open-game-links-directly) | Opens Pokémon GO (and other game) links straight in the game instead of going through the AppsFlyer OneLink redirect page. |  |
 | [Skip external link dialog](#skip-external-link-dialog) | Opens external links right away instead of asking for confirmation first. |  |
 | [microG-RE support (Google sign-in)](#microg-re-support-google-sign-in) | Routes Google Play Services to Morphe MicroG 8.0+ (app.morphe.android.gms) so Google sign-in and push notifications work on the re-signed app. Install Morphe MicroG, add your account there and enable Cloud Messaging. |  |
+
+</details>
+
+<details>
+<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 7.1.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Android Auto lyrics](#android-auto-lyrics) | Adds an "Apple Music Lyrics" app to Android Auto that fills the car screen: scrolling lyrics on Apple Music's animated background, playback controls beside them, and your library and search. It is registered as a navigation app to get the full screen, but leaves Maps' directions running. Android Auto only shows it when the app is installed as if from Google Play (UnknownAuto). | • Keep the normal Apple Music app |
 
 </details>
 

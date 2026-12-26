@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0",
+  "version": "1.13.0-dev.1",
   "patches": [
     {
       "name": "Account switcher",
@@ -40,6 +40,48 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Android Auto lyrics",
+      "description": "Adds an \"Apple Music Lyrics\" app to Android Auto that fills the car screen: scrolling lyrics on Apple Music's animated background, playback controls beside them, and your library and search. It is registered as a navigation app to get the full screen, but leaves Maps' directions running. Android Auto only shows it when the app is installed as if from Google Play (UnknownAuto).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.apple.android.music",
+          "name": "Apple Music",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#FA2D48",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1635,
+                "ARMEABI_V7A": 1635,
+                "X86_64": 1635,
+                "X86": 1635
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keepMediaApp",
+          "title": "Keep the normal Apple Music app",
+          "description": "Keeps Apple Music's own media app (browsing, now playing) in Android Auto next to the lyrics. Turn off only if the lyrics app doesn't appear beside it.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Apple emojis everywhere",

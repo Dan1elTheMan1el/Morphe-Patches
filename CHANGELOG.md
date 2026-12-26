@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **Apple Music:** Full Android Auto support with scrolling lyrics ([935ef72](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/935ef7209ca9b5f5391373f557147bd4098e5067))
+
 ## [1.12.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0...v1.12.0) (2026-12-25)
 
 ### 🐛 Bug Fixes
