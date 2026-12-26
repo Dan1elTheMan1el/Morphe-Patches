@@ -38,6 +38,7 @@ public final class Library {
     private static final String AUTOPLAY = ACTION + "ACTION_ENABLE_CONTINUOUS_PLAYBACK";
     private static final String LIKE_STATE = "com.apple.android.music.playback.metadata.LIKE_STATE";
     private static final String LIBRARY_STATE = "com.apple.android.music.playback.metadata.IN_LIBRARY";
+    private static final long PINS_WAIT_MS = 3000;
     private static final long LOAD_TIMEOUT_MS = 20000, OPTIMISTIC_MS = 4000;
 
     static final class Item {
@@ -46,11 +47,18 @@ public final class Library {
         final boolean store;        // id is a catalogue number, not an entry of the tree
         final long queueId;         // for "up next", else -1
         final boolean header;
+        final List<Pins.Pin> pins;  // the row of pins, else null
         private Item(String id, String title, String subtitle, String art, boolean open, boolean store, long queueId, boolean header) {
+            this(id, title, subtitle, art, open, store, queueId, header, null);
+        }
+        private Item(String id, String title, String subtitle, String art, boolean open, boolean store, long queueId, boolean header, List<Pins.Pin> pins) {
             this.id = id; this.title = title == null ? "" : title; this.subtitle = subtitle == null ? "" : subtitle;
             this.art = art; this.open = open; this.store = store; this.queueId = queueId; this.header = header;
+            this.pins = pins;
         }
         static Item header(String title) { return new Item("", title, "", null, false, false, -1, true); }
+        static Item pinned(List<Pins.Pin> pins) { return new Item("", "", "", null, false, false, -1, false, pins); }
+        static Item page(Pins.Pin pin) { return new Item(pin.page(), pin.title, "", null, true, false, -1, false); }
         static Item queued(NowPlaying.Track track, String art) { return new Item(track.id, track.title, track.artist, art, false, false, track.queueId, false); }
         /** Last part of the tree path, such as "playlists". */
         String key() { return id.substring(id.lastIndexOf('/') + 1); }
@@ -64,6 +72,7 @@ public final class Library {
     private final NowPlaying player;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MediaBrowser browser;
+    final Pins pins = new Pins();
     private final List<Runnable> waiting = new ArrayList<>();
     private MediaController controller;
     private MediaMetadata sessionMetadata;
@@ -129,6 +138,7 @@ public final class Library {
         if (active == this) active = null;
         main.removeCallbacksAndMessages(null);
         waiting.clear();
+        pins.close();
         forget();
         try { browser.disconnect(); } catch (IllegalStateException ignored) {}
     }
@@ -173,8 +183,27 @@ public final class Library {
                 about.getIconUri() == null ? null : about.getIconUri().toString(), child.isBrowsable(), false, -1, false);
     }
 
-    /** First page: the library's sections, then everything else Android Auto gets (Home, Radio). */
+    /** First page: the pins, the library's sections, then everything else Android Auto gets (Home, Radio). */
     void loadHome(Result result) {
+        // Shown together, so that nothing moves under a finger. Late or missing pins don't hold up the rest.
+        List<List<Pins.Pin>> pinned = new ArrayList<>();
+        List<List<Item>> sections = new ArrayList<>();
+        boolean[] shown = { false };
+        Runnable show = () -> {
+            if (shown[0] || closed || sections.isEmpty()) return;
+            shown[0] = true;
+            List<Item> items = sections.get(0);
+            if (items != null && !pinned.isEmpty() && !pinned.get(0).isEmpty()) items.add(0, Item.pinned(pinned.get(0)));
+            result.done(items);
+        };
+        pins.load(found -> { pinned.add(found); show.run(); });
+        loadSections(items -> {
+            sections.add(items);
+            if (items == null || !pinned.isEmpty()) show.run(); else main.postDelayed(show, PINS_WAIT_MS);
+        });
+    }
+
+    private void loadSections(Result result) {
         load(ROOT, sections -> {
             if (sections == null) { result.done(null); return; }
             Item library = null;
@@ -187,6 +216,11 @@ public final class Library {
                 result.done(all);
             });
         });
+    }
+
+    void play(Pins.Pin pin) {
+        CarLog.i("play pin type=" + pin.item.getContentType() + " shuffle=" + pin.shuffles);
+        player.playPin(pin);
     }
 
     void play(Item item) {

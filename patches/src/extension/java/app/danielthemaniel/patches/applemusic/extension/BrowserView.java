@@ -39,13 +39,14 @@ final class BrowserView extends View {
     private final NowPlaying player;
     private final Host host;
     private final Style style;
-    private final Images images;
-    private final TextPaint headingPaint, titlePaint, subtitlePaint, sectionPaint;
+    private final Images images, covers; // rows, pins
+    private final TextPaint headingPaint, titlePaint, subtitlePaint, sectionPaint, pinPaint;
     private final Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Deque<Page> pages = new ArrayDeque<>();
     private final RectF back = new RectF(), up = new RectF(), down = new RectF(), search = new RectF(), list = new RectF(), art = new RectF();
     private float unit = 1;
-    private int pressedRow = -1;
+    private int pressedRow = -1, pressedPin = -1;
+    private final RectF tile = new RectF();
     private long pressedAt, frameAt;
 
     BrowserView(Context context, Library library, NowPlaying player, Host host) {
@@ -55,10 +56,13 @@ final class BrowserView extends View {
         this.host = host;
         style = new Style(context);
         images = new Images(context, 160, this::invalidate);
+        covers = new Images(context, 300, this::invalidate);
+        library.pins.coverFound = this::invalidate;
         headingPaint = Style.text(Style.bold(context));
         titlePaint = Style.text(Style.medium(context));
         subtitlePaint = Style.text(Style.medium(context));
         sectionPaint = Style.text(Style.bold(context));
+        pinPaint = Style.text(Style.medium(context));
         setVisibility(GONE);
     }
 
@@ -68,10 +72,11 @@ final class BrowserView extends View {
         titlePaint.setTextSize(32 * unit);
         subtitlePaint.setTextSize(25 * unit);
         sectionPaint.setTextSize(30 * unit);
+        pinPaint.setTextSize(27 * unit);
         invalidate();
     }
 
-    void close() { images.close(); }
+    void close() { images.close(); covers.close(); }
 
     // ---- pages -------------------------------------------------------------------------------------
 
@@ -149,7 +154,17 @@ final class BrowserView extends View {
 
     // ---- drawing -----------------------------------------------------------------------------------
 
-    private float rowHeight(Library.Item item) { return (item.header ? 66 : 92) * unit; }
+    private float rowHeight(Library.Item item) {
+        if (item.pins != null) return (item.pins.size() + pinColumns() - 1) / pinColumns() * pinHeight() + 6 * unit;
+        return (item.header ? 66 : 92) * unit;
+    }
+
+    // Pins: up to six covers side by side, or two rows of three where there is less room.
+    private int pinColumns() { return getWidth() >= 1000 * unit ? 6 : 3; }
+    private float pinSize() { return Math.min(178 * unit, (list.width() - (pinColumns() - 1) * 22 * unit) / pinColumns()); }
+    private float pinHeight() { return pinSize() + 62 * unit; }
+    /** From one cover's left edge to the next: the last one ends at the right edge of the list. */
+    private float pinStep() { return (list.width() - pinSize()) / (pinColumns() - 1); }
 
     private float contentHeight(Page page) {
         float height = 0;
@@ -222,6 +237,7 @@ final class BrowserView extends View {
 
     private void row(Canvas canvas, Library.Item item, int index, float y, float height, long now) {
         float x = list.left, middle = y + height / 2;
+        if (item.pins != null) { pins(canvas, item.pins, y, now); return; }
         if (item.header) { text(canvas, item.title, sectionPaint, 0xff, x + 4 * unit, middle + 6 * unit, list.width()); return; }
         if (index == pressedRow && now - pressedAt < PRESS_MS) {
             shape.setColor(0x26ffffff);
@@ -246,6 +262,48 @@ final class BrowserView extends View {
         if (item.open) style.icon(canvas, "ic_chevron_bold", list.right - 18 * unit, middle, 26 * unit, 0xb0);
         shape.setColor(0x1fffffff);
         canvas.drawRect(textX, y + height - 1, list.right, y + height, shape);
+    }
+
+    /** As in the phone app: the cover, round for artists, and the title with a play or shuffle icon before it. */
+    private void pins(Canvas canvas, List<Pins.Pin> pins, float top, long now) {
+        float size = pinSize(), step = pinStep();
+        boolean flash = now - pressedAt < PRESS_MS;
+        for (int i = 0; i < pins.size(); i++) {
+            Pins.Pin pin = pins.get(i);
+            float x = list.left + i % pinColumns() * step, y = top + i / pinColumns() * pinHeight() + 4 * unit;
+            tile.set(x, y, x + size, y + size);
+            float corner = pin.artist ? size / 2 : 12 * unit;
+            Bitmap picture = pin.art == null ? null : covers.get(pin.art);
+            if (picture != null) style.picture(canvas, picture, tile, corner);
+            else {
+                shape.setColor(0x24ffffff);
+                canvas.drawRoundRect(tile, corner, corner, shape);
+                style.icon(canvas, pin.artist ? "ic_library_link_icon_artists" : "ic_library_link_icon_songs", tile.centerX(), tile.centerY(), size * .5f, 0x70);
+            }
+            if (flash && i == pressedPin) {
+                shape.setColor(0x4dffffff);
+                canvas.drawRoundRect(tile, corner, corner, shape);
+                postInvalidateDelayed(PRESS_MS);
+            }
+            String icon = pin.icon();
+            float glyph = icon == null ? 0 : 32 * unit, room = Math.min(size + 38 * unit, step - 14 * unit) - glyph, middle = tile.bottom + 27 * unit;
+            CharSequence title = TextUtils.ellipsize(pin.title, pinPaint, Math.max(0, room), TextUtils.TruncateAt.END);
+            float start = tile.centerX() - (glyph + pinPaint.measureText(title, 0, title.length())) / 2;
+            if (icon != null) style.icon(canvas, icon, start + 12 * unit, middle, 25 * unit, 0xd9);
+            text(canvas, title.toString(), pinPaint, 0xff, start + glyph, middle, size);
+        }
+    }
+
+    private void tapPin(List<Pins.Pin> pins, float x, float y) {
+        int column = (int) ((x - list.left) / pinStep()), index = (int) (y / pinHeight()) * pinColumns() + column;
+        if (x < list.left || column >= pinColumns() || index >= pins.size()) return;
+        if (x - list.left - column * pinStep() > pinSize()) return; // the gap between two covers
+        Pins.Pin pin = pins.get(index);
+        pressedPin = index;
+        pressedAt = SystemClock.uptimeMillis();
+        invalidate();
+        if (pin.opens) open(Library.Item.page(pin));
+        else { library.play(pin); hide(); }
     }
 
     /** The phone app's icons for the library's sections. */
@@ -312,6 +370,8 @@ final class BrowserView extends View {
             float height = rowHeight(item);
             if (y >= at && y < at + height) {
                 if (item.header) return;
+                pressedPin = -1;
+                if (item.pins != null) { pressedRow = -1; tapPin(item.pins, x, y - at); return; }
                 pressedRow = i;
                 pressedAt = SystemClock.uptimeMillis();
                 invalidate();

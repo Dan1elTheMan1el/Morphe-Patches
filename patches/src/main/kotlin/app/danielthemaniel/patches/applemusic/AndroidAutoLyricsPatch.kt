@@ -3,6 +3,7 @@ package app.danielthemaniel.patches.applemusic
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
@@ -15,6 +16,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -27,6 +29,7 @@ private const val ANDROID = "http://schemas.android.com/apk/res/android"
 private const val CAR_SERVICE = "app.danielthemaniel.patches.applemusic.extension.LyricsCarService"
 private const val NOW_PLAYING = "Lapp/danielthemaniel/patches/applemusic/extension/NowPlaying;"
 private const val LIBRARY = "Lapp/danielthemaniel/patches/applemusic/extension/Library;"
+private const val PINS = "Lapp/danielthemaniel/patches/applemusic/extension/Pins;"
 
 private const val AM = "Lcom/apple/android/music"
 private const val MODEL = "$AM/ttml/javanative/model"
@@ -37,6 +40,11 @@ private const val QUEUE_ITEM = "$AM/playback/model/PlayerQueueItem;"
 private const val LYRICS_LOADER = "$AM/player/viewmodel/PlayerLyricsViewModel;"
 private const val QUEUE_PROVIDER = "$AM/playback/queue/PlaybackQueueItemProvider;"
 private const val STORE_PROVIDER = "$AM/playback/queue/StorePlaybackQueueItemProvider\$Builder;"
+private const val LIBRARY_ITEM_PROVIDER = "$AM/playback/queue/LibraryItemPlaybackQueueItemProvider\$Builder;"
+private const val LIBRARY_COLLECTION_PROVIDER = "$AM/playback/queue/LibraryCollectionPlaybackQueueItemProvider\$Builder;"
+private const val COLLECTION_ITEM = "$AM/model/CollectionItemView;"
+private const val LIBRARY_QUERY = "$AM/library/model/LibraryQueryHelper;"
+private const val MEDIA_LIBRARY = "Lcom/apple/android/medialibrary/library/MediaLibrary;"
 private const val SEARCH_SESSION = "$AM/mediaapi/repository/MediaApiSearchSession;"
 private const val SEARCH_SESSION_IMPL = "$AM/mediaapi/repository/MediaApiSearchSessionImpl;"
 private const val SEARCH_RESPONSE = "$AM/mediaapi/repository/MediaApiSearchResultsResponse;"
@@ -88,6 +96,22 @@ private val USED_MEMBERS = listOf(
     "$MEDIA_ITEM->hasLyricsAvailable()Z",
     "$MEDIA_ITEM->getCustomLyrics()$STRING",
     "$MEDIA_ITEM->offlineLyricsFilePath()$STRING",
+    "$LIBRARY_ITEM_PROVIDER-><init>($COLLECTION_ITEM)V",
+    "$LIBRARY_ITEM_PROVIDER->shuffleMode(I)$LIBRARY_ITEM_PROVIDER",
+    "$LIBRARY_ITEM_PROVIDER->globalShuffleMode(I)$LIBRARY_ITEM_PROVIDER",
+    "$LIBRARY_ITEM_PROVIDER->playActivityFeatureName($STRING)$LIBRARY_ITEM_PROVIDER",
+    "$LIBRARY_ITEM_PROVIDER->build()$QUEUE_PROVIDER",
+    "$LIBRARY_COLLECTION_PROVIDER-><init>(IJ)V",
+    "$LIBRARY_COLLECTION_PROVIDER->filterSubType(I)$LIBRARY_COLLECTION_PROVIDER",
+    "$LIBRARY_COLLECTION_PROVIDER->shuffleMode(I)$LIBRARY_COLLECTION_PROVIDER",
+    "$LIBRARY_COLLECTION_PROVIDER->playActivityFeatureName($STRING)$LIBRARY_COLLECTION_PROVIDER",
+    "$LIBRARY_COLLECTION_PROVIDER->build()$QUEUE_PROVIDER",
+    "$COLLECTION_ITEM->getTitle()$STRING",
+    "$COLLECTION_ITEM->getContentType()I",
+    "$COLLECTION_ITEM->getPersistentId()J",
+    "$COLLECTION_ITEM->getImageUrl()$STRING",
+    "$COLLECTION_ITEM->getPinAction()I",
+    "$LIBRARY_QUERY-><init>(Z)V",
     "$MEDIA_ITEM->getLikeState()I",
     "$MEDIA_ITEM->inLibrary()Z",
     "$SEARCH_SESSION->searchStoreWithSocial(${STRING}Ljava/util/Map;Ljava/util/Map;)V",
@@ -154,11 +178,17 @@ private object SessionCommandsFingerprint : Fingerprint(
     ),
 )
 
+/** The home screen widget for pins. Its class holds everything needed to list them and find their covers. */
+private object PinsWidgetFingerprint : Fingerprint(
+    name = "<clinit>",
+    strings = listOf("pins-widget-cache"),
+)
+
 @Suppress("unused")
 val androidAutoLyricsPatch = patch(
     name = "Android Auto lyrics",
     description = "Adds an \"Apple Music Lyrics\" app to Android Auto that fills the car screen: scrolling lyrics on Apple " +
-        "Music's animated background, playback controls beside them, and your library and search. It is registered as a " +
+        "Music's animated background, playback controls beside them, and your pins, library and search. It is registered as a " +
         "navigation app to get the full screen, but leaves Maps' directions running. Android Auto only shows it when the " +
         "app is installed as if from Google Play (UnknownAuto).",
     default = true,
@@ -235,38 +265,128 @@ val androidAutoLyricsPatch = patch(
             .firstOrNull { it == getScope.parameterTypes.single().toString() }
             ?: throw PatchException("The lyrics loader has no scope for search")
         if (create.parameterTypes.size != 5 || create.returnType != SEARCH_SESSION) throw PatchException("Search session factory changed")
-        mutableClassDefBy(LIBRARY).methods.apply {
-            val placeholder = single { it.name == "newSearchSession" }
+        fun fill(type: String, name: String, registers: Int, code: String) = mutableClassDefBy(type).methods.apply {
+            val placeholder = single { it.name == name }
             remove(placeholder)
             add(
                 ImmutableMethod(
-                    LIBRARY, placeholder.name, placeholder.parameters, placeholder.returnType,
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value, null, null, MutableMethodImplementation(5),
+                    type, placeholder.name, placeholder.parameters, placeholder.returnType,
+                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value, null, null, MutableMethodImplementation(registers),
                 ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            sget-object v0, $holder
-                            invoke-virtual { v0 }, $getRepository
-                            move-result-object v0
-                            invoke-static { p0 }, $getScope
-                            move-result-object v1
-                            const/4 v2, 0x2
-                            const/4 v3, 0x0
-                            invoke-static { v0, v1, v3, v2, v3 }, $create
-                            move-result-object v0
-                            return-object v0
-                        """,
-                    )
+                    addInstructionsWithLabels(0, code)
                 },
             )
         }
+        fill(
+            LIBRARY, "newSearchSession", 5,
+            """
+                sget-object v0, $holder
+                invoke-virtual { v0 }, $getRepository
+                move-result-object v0
+                invoke-static { p0 }, $getScope
+                move-result-object v1
+                const/4 v2, 0x2
+                const/4 v3, 0x0
+                invoke-static { v0, v1, v3, v2, v3 }, $create
+                move-result-object v0
+                return-object v0
+            """,
+        )
         val searchLoaded = mutableClassDefBy(SEARCH_SESSION_IMPL).methods.singleOrNull {
             it.name == "postSearchCatalogueResults" && it.parameterTypes.map(CharSequence::toString) == listOf(SEARCH_RESPONSE)
         } ?: throw PatchException("postSearchCatalogueResults not found")
         searchLoaded.addInstruction(
             0,
             "invoke-static/range {p0 .. p1}, $LIBRARY->searchLoaded(Ljava/lang/Object;$SEARCH_RESPONSE)V",
+        )
+
+        // Pins: the same query and cover lookup as the app's pins widget, but waiting for the answers.
+        val widget = PinsWidgetFingerprint.classDef.methods.mapNotNull { it.implementation?.instructions?.toList() }
+        fun references(code: List<Instruction>) = code.mapNotNull { (it as? ReferenceInstruction)?.reference }
+        fun <T : Any> one(what: String, values: List<T>): T =
+            values.distinctBy { it.toString() }.singleOrNull() ?: throw PatchException("Pins widget: $what not found")
+        val pinsCode = references(one("query", widget.filter { code -> references(code).any { it is MethodReference && it.name == "getLibraryPins" } }))
+            .filterIsInstance<MethodReference>()
+        val getPins = one("getLibraryPins", pinsCode.filter { it.name == "getLibraryPins" && it.definingClass == LIBRARY_QUERY && it.parameterTypes.isEmpty() })
+        val count = one("getItemCount", pinsCode.filter { it.name == "getItemCount" })
+        val itemAt = one("getItemAtIndex", pinsCode.filter { it.name == "getItemAtIndex" && it.returnType == COLLECTION_ITEM })
+        // RxJava's Single.blockingGet(): the only method that takes nothing and returns the value.
+        val single = getPins.returnType
+        val wait = "$single->" + one(
+            "blockingGet",
+            classDefByOrNull(single)!!.methods.filter { it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/Object;" && !AccessFlags.STATIC.isSet(it.accessFlags) }.map { it.name },
+        ) + "()Ljava/lang/Object;"
+        fill(
+            PINS, "query", 5,
+            """
+                new-instance v0, $LIBRARY_QUERY
+                const/4 v1, 0x0
+                invoke-direct { v0, v1 }, $LIBRARY_QUERY-><init>(Z)V
+                invoke-virtual { v0 }, $getPins
+                move-result-object v0
+                invoke-virtual { v0 }, $wait
+                move-result-object v0
+                check-cast v0, ${itemAt.definingClass}
+                new-instance v1, Ljava/util/ArrayList;
+                invoke-direct { v1 }, Ljava/util/ArrayList;-><init>()V
+                invoke-virtual { v0 }, $count
+                move-result v2
+                const/4 v3, 0x0
+                :next
+                if-ge v3, v2, :end
+                invoke-virtual { v0, v3 }, $itemAt
+                move-result-object v4
+                if-eqz v4, :skip
+                invoke-virtual { v1, v4 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                :skip
+                add-int/lit8 v3, v3, 0x1
+                goto :next
+                :end
+                return-object v1
+            """,
+        )
+
+        val coverReferences = references(one("covers", widget.filter { code ->
+            references(code).any { it is MethodReference && it.definingClass == MEDIA_LIBRARY && it.returnType == single }
+        }))
+        val coverCalls = coverReferences.filterIsInstance<MethodReference>()
+        val getLibrary = one("media library", coverCalls.filter { it.returnType == MEDIA_LIBRARY && it.parameterTypes.isEmpty() })
+        val itemKey = one("item key", coverCalls.filter { it.parameterTypes.map(CharSequence::toString) == listOf(COLLECTION_ITEM) && it.returnType.startsWith("L") })
+        val findCovers = one("cover lookup", coverCalls.filter { it.definingClass == MEDIA_LIBRARY && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/util/List;") && it.returnType == single })
+        val coversOf = one("covers of an item", coverCalls.filter { it.returnType == "Ljava/util/Vector;" && it.parameterTypes.map(CharSequence::toString) == listOf(itemKey.returnType) })
+        val coverUrl = one("cover address", coverReferences.filterIsInstance<FieldReference>().filter { it.type == STRING })
+        fill(
+            PINS, "cover", 4,
+            """
+                invoke-static { }, $getLibrary
+                move-result-object v0
+                if-eqz v0, :none
+                invoke-static { p0 }, $itemKey
+                move-result-object v1
+                if-eqz v1, :none
+                invoke-static { v1 }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+                move-result-object v2
+                invoke-interface { v0, v2 }, $findCovers
+                move-result-object v0
+                invoke-virtual { v0 }, $wait
+                move-result-object v0
+                check-cast v0, ${coversOf.definingClass}
+                invoke-virtual { v0, v1 }, $coversOf
+                move-result-object v0
+                if-eqz v0, :none
+                invoke-virtual { v0 }, Ljava/util/Vector;->isEmpty()Z
+                move-result v1
+                if-nez v1, :none
+                const/4 v1, 0x0
+                invoke-virtual { v0, v1 }, Ljava/util/Vector;->get(I)Ljava/lang/Object;
+                move-result-object v0
+                check-cast v0, ${coverUrl.definingClass}
+                iget-object v0, v0, $coverUrl
+                return-object v0
+                :none
+                const/4 v0, 0x0
+                return-object v0
+            """,
         )
 
         // Favourite and Add to Library: the session keeps a full list of commands for the car and a

@@ -239,6 +239,11 @@ public final class NowPlaying {
         if (player != null) player.prepare(new StorePlaybackQueueItemProvider.Builder(id).build(), 1, true);
     }
 
+    void playPin(Pins.Pin pin) {
+        MediaPlayerController player = controller;
+        if (player != null) player.prepare(pin.queue(), 1, true);
+    }
+
     /** Also gives access to Apple Music's coroutine scope, which its search needs. */
     PlayerLyricsViewModel viewModel() {
         if (lyricsLoader == null) lyricsLoader = new PlayerLyricsViewModel((Application) context);
