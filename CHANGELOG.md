@@ -1,3 +1,9 @@
+## [1.13.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** Better directions given to car in Android Auto navigation ([ba5ee3d](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/ba5ee3dd2fdf11ed657ed5d44efe9195a098ee6d))
+
 ## [1.13.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-27)
 
 ### 🐛 Bug Fixes
