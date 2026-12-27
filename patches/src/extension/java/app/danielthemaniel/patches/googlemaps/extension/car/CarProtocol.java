@@ -151,30 +151,84 @@ final class CarProtocol {
         return info;
     }
 
-    static Bundle trip(NativeGuidance.Snapshot value,long now){
+    /**
+     * The distance to the next turn as {value, androidx.car.app.model.Distance unit}. The host and the
+     * car's cluster/HUD show it exactly as sent, so long distances must already be in km or miles.
+     * units is Maps' own distance setting: KILOMETERS, MILES (with feet) or MILES_YARDS.
+     */
+    static double[] displayDistance(int meters,String units){
+        final int METERS=1,KILOMETERS=2,KILOMETERS_P1=3,MILES=4,MILES_P1=5,FEET=6,YARDS=7;
+        if("MILES".equals(units)||"MILES_YARDS".equals(units)){
+            double miles=meters/1609.344;
+            if(miles<0.1){
+                boolean yards="MILES_YARDS".equals(units);
+                return new double[]{Math.round(meters/(yards?0.9144:0.3048)),yards?YARDS:FEET};
+            }
+            return scaled(miles,MILES_P1,MILES);
+        }
+        return meters<1000?new double[]{meters,METERS}:scaled(meters/1000.0,KILOMETERS_P1,KILOMETERS);
+    }
+
+    /** One decimal below 100, whole numbers from there. */
+    private static double[] scaled(double value,int oneDecimal,int whole){
+        double tenths=Math.round(value*10)/10.0;
+        return tenths<100?new double[]{tenths,oneDecimal}:new double[]{Math.round(value),whole};
+    }
+
+    /** Maps' distance-units setting; when it is automatic or unset, the phone region's usual units. */
+    static String distanceUnits(android.content.Context context){
+        String saved=null;
+        try{saved=context.getSharedPreferences("settings_preference",android.content.Context.MODE_PRIVATE).getString("distance_units",null);}
+        catch(RuntimeException unreadable){Log.w("MapsNativeCar","Distance units setting",unreadable);}
+        if("KILOMETERS".equals(saved)||"MILES".equals(saved)||"MILES_YARDS".equals(saved))return saved;
+        String region=java.util.Locale.getDefault().getCountry();
+        return "GB".equals(region)?"MILES_YARDS":"US".equals(region)||"PR".equals(region)||"LR".equals(region)?"MILES":"KILOMETERS";
+    }
+
+    static Bundle trip(NativeGuidance.Snapshot value,long now,String units){
         Bundle trip=object("androidx.car.app.navigation.model.Trip");
-        field(trip,"mDestinations",emptyList());field(trip,"mDestinationTravelEstimates",emptyList());
+        if(value.destinationMeters>=0&&value.destinationSeconds>=0){
+            Bundle destination=object("androidx.car.app.navigation.model.Destination");
+            field(destination,"mName",text("Destination")); // the car library needs a name
+            field(trip,"mDestinations",list(Collections.singletonList(destination)));
+            field(trip,"mDestinationTravelEstimates",list(Collections.singletonList(estimate(value.destinationMeters,value.destinationSeconds,now,units))));
+        }else{
+            field(trip,"mDestinations",emptyList());field(trip,"mDestinationTravelEstimates",emptyList());
+        }
         boolean loading=value.cue==null||value.cue.isEmpty()||value.meters<0||value.seconds<0;
         field(trip,"mIsLoading",primitive(loading));
         if(loading){field(trip,"mSteps",emptyList());field(trip,"mStepTravelEstimates",emptyList());return trip;}
         Bundle step=object("androidx.car.app.navigation.model.Step");
         field(step,"mCue",text(value.cue));field(step,"mLanes",emptyList());
+        if(value.maneuver!=0){
+            boolean roundabout=value.maneuver>=32&&value.maneuver<=35;
+            Bundle maneuver=object("androidx.car.app.navigation.model.Maneuver");
+            field(maneuver,"mType",primitive(value.maneuver));
+            field(maneuver,"mRoundaboutExitNumber",primitive(roundabout?value.exitNumber:0));
+            field(maneuver,"mRoundaboutExitAngle",primitive(value.maneuver==33||value.maneuver==35?value.exitAngle:0));
+            field(step,"mManeuver",maneuver);
+        }
+        field(trip,"mSteps",list(Collections.singletonList(step)));
+        field(trip,"mStepTravelEstimates",list(Collections.singletonList(estimate(value.meters,value.seconds,now,units))));
+        return trip;
+    }
+
+    private static Bundle estimate(int meters,int seconds,long now,String units){
+        double[] shown=displayDistance(meters,units);
         Bundle distance=object("androidx.car.app.model.Distance");
-        field(distance,"mDisplayDistance",primitive((double)value.meters));field(distance,"mDisplayUnit",primitive(1));
+        field(distance,"mDisplayDistance",primitive(shown[0]));field(distance,"mDisplayUnit",primitive((int)shown[1]));
         Bundle arrival=object("androidx.car.app.model.DateTimeWithZone");
-        long arrivalMillis=now+value.seconds*1000L;
+        long arrivalMillis=now+seconds*1000L;
         java.util.TimeZone zone=java.util.TimeZone.getDefault();
         field(arrival,"mTimeSinceEpochMillis",primitive(arrivalMillis));
         field(arrival,"mZoneOffsetSeconds",primitive(zone.getOffset(arrivalMillis)/1000));
         field(arrival,"mZoneShortName",primitive(zone.getDisplayName(zone.inDaylightTime(new java.util.Date(arrivalMillis)),java.util.TimeZone.SHORT)));
         Bundle estimate=object("androidx.car.app.navigation.model.TravelEstimate");
-        field(estimate,"mRemainingDistance",distance);field(estimate,"mRemainingTimeSeconds",primitive((long)value.seconds));
+        field(estimate,"mRemainingDistance",distance);field(estimate,"mRemainingTimeSeconds",primitive((long)seconds));
         field(estimate,"mArrivalTimeAtDestination",arrival);
         Bundle color=object("androidx.car.app.model.CarColor");field(color,"mType",primitive(1));
         field(estimate,"mRemainingDistanceColor",color);field(estimate,"mRemainingTimeColor",color);
-        field(trip,"mSteps",list(Collections.singletonList(step)));
-        field(trip,"mStepTravelEstimates",list(Collections.singletonList(estimate)));
-        return trip;
+        return estimate;
     }
 
     static Bundle template(Throwable failure) {

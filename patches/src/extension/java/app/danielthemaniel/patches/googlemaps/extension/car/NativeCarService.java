@@ -55,6 +55,7 @@ public final class NativeCarService extends Service {
         NativeCarNavigationSession nativeSession;
         IBinder host, appHost,navigationHost;
         NativeGuidance guidance;
+        boolean guidanceWaiting;
         boolean navigating;
         final List<IBinder> stopCallbacks=new ArrayList<>();
         Runnable stopTimeout;
@@ -245,6 +246,22 @@ public final class NativeCarService extends Service {
         try{if(session.navigationHost!=null)CarProtocol.send(session.navigationHost,NAVIGATION_HOST,3,data->{});}
         catch(RemoteException|RuntimeException disconnected){Log.w("MapsNativeCar","Navigation host disconnected",disconnected);}
     }
+    /**
+     * Sends turns to the car's cluster/HUD. Optional: the native renderer already draws the map and turn
+     * cards, so nothing here may take the car session down. Maps may only create its guidance after
+     * Android Auto connects, so this keeps trying for as long as the session lasts.
+     */
+    private void guide(Session session){
+        if(active!=session||session.closed||session.failure!=null||session.guidance!=null)return;
+        try{
+            session.guidance=new NativeGuidance(this,main,snapshot->navigation(session,snapshot),
+                    error->Log.w("MapsNativeCar","Native guidance update skipped",error));
+            DebugLog.log("native guidance connected");
+        }catch(Exception error){
+            if(!session.guidanceWaiting){session.guidanceWaiting=true;DebugLog.log("native guidance not ready, retrying: " + error);}
+            main.postDelayed(()->guide(session),3000);
+        }
+    }
     private void navigation(Session session,NativeGuidance.Snapshot snapshot){
         if(active!=session||session.closed||session.failure!=null)return;
         try{
@@ -255,9 +272,11 @@ public final class NativeCarService extends Service {
                 session.stopCallbacks.clear();return;
             }
             if(!session.navigating){CarProtocol.send(session.navigationHost,NAVIGATION_HOST,2,data->{});session.navigating=true;}
-            Bundle trip=CarProtocol.trip(snapshot,System.currentTimeMillis());
+            Bundle trip=CarProtocol.trip(snapshot,System.currentTimeMillis(),CarProtocol.distanceUnits(this));
             CarProtocol.send(session.navigationHost,NAVIGATION_HOST,4,data->{data.writeInt(1);data.writeBundle(trip);});
-        }catch(Exception error){failed(session,error);}
+            // One bad update must not replace the map with an error screen: skip it, the next one follows.
+            // (A host that is gone is handled by its death link.)
+        }catch(Exception error){Log.w("MapsNativeCar","Turn update not sent",error);}
     }
 
     private IBinder hostService(IBinder host,String name)throws Exception{
@@ -316,16 +335,7 @@ public final class NativeCarService extends Service {
             if (session.failure == null) CarProtocol.send(session.appHost, APP_HOST, 4,
                     data -> data.writeStrongBinder(new SurfaceBinder(session)));
             if(session.failure==null){
-                // Host-side trip guidance is optional: the native renderer already draws
-                // the map and turn cards on the car surface. If Maps' guidance holder isn't
-                // up yet (or a build changed it), that must not take the car session down.
-                try{
-                    session.guidance=new NativeGuidance(this,main,snapshot->navigation(session,snapshot),
-                            error->android.util.Log.w("MapsNativeCar","Native guidance stopped",error));
-                }catch(Exception error){
-                    DebugLog.log("native guidance unavailable: " + error);
-                    session.guidance=null;
-                }
+                guide(session);
             }
         });
     }

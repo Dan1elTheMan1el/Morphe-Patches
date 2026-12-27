@@ -1,3 +1,27 @@
+## [1.13.0-dev.4](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** Better directions given to car in Android Auto navigation ([ba5ee3d](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/ba5ee3dd2fdf11ed657ed5d44efe9195a098ee6d))
+
+## [1.13.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Apple Music:** Allow Apple Music media to be controlled by other apps (like Key Mapper) ([6f63b82](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/6f63b82f2eb183a878b49fb2bb87b46529788767))
+
+## [1.13.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **Apple Music:** Show pinned items in library ([964c940](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/964c940d2434cd00aa1acef8f9fd5e67da01a5fc))
+
+## [1.13.0-dev.1](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **Apple Music:** Full Android Auto support with scrolling lyrics ([935ef72](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/935ef7209ca9b5f5391373f557147bd4098e5067))
+
 ## [1.12.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.11.0...v1.12.0) (2026-12-25)
 
 ### 🐛 Bug Fixes

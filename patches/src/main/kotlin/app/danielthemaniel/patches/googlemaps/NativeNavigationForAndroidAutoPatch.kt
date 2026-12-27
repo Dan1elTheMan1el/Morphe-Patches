@@ -113,6 +113,7 @@ private val ABI_TABLES: List<Pair<String, Map<String, String>>> = listOf(
         "blvb" to "bmca", "bmgp" to "bmnu", "ycx" to "yga", "jbz" to "kyp", "lus" to "lpd", "lvg" to "lpr",
         "lvh" to "lps", "lvi" to "lpt", "lvo" to "lpz", "lvp" to "lqa", "nnu" to "qqt", "pya" to "qah",
         "ryt" to "sbe", "tqb" to "tqh", "trl" to "trr",
+        "cboo" to "cbza", "cjdp" to "cjoo", "cjdq" to "cjop", "cjbk" to "cjmi",
         "jbz.b" to "y", "jbz.c" to "z", "bete.h" to "j", "bete.j" to "i", "besz.b" to "a", "besz.f" to "e",
         "lvp.y" to "z", "blra.se" to "qk",
     ),
@@ -197,6 +198,14 @@ val nativeCarNavigationPatch = patch(
             requireField(t("blvb"), m("blvb.i"), "I")
             requireField(t("blvb"), m("blvb.j"), "I")
             requireField(t("ycx"), m("ycx.q"), "Landroid/text/Spanned;")
+            requireField(t("ycx"), m("ycx.c"), t("cboo"))
+            requireField(t("ycx"), m("ycx.d"), t("cjdp"))
+            requireField(t("ycx"), m("ycx.e"), t("cjdq"))
+            requireField(t("ycx"), m("ycx.I"), t("cjbk"))
+            requireField(t("ycx"), m("ycx.f"), "I")
+            requireField(t("ycx"), m("ycx.g"), "I")
+            requireField(t("blvb"), m("blvb.n"), "I")
+            requireMethod(t("blvb"), m("blvb.d"), emptyList(), "I")
             requireMethod("Lcom/google/android/libraries/geo/navcore/service/base/NavigationService;", "onStartCommand",
                 ps("Landroid/content/Intent;", "I", "I"), "I")
             requireMethod(provider, "onBind", ps("Landroid/content/Intent;"), "Landroid/os/IBinder;")
