@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.2",
+  "version": "1.13.0-dev.3",
   "patches": [
     {
       "name": "Account switcher",
@@ -1064,6 +1064,38 @@
               },
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Media control from other apps",
+      "description": "Lets apps with notification access, such as Key Mapper, control playback again (play, pause, skip, seek).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.apple.android.music",
+          "name": "Apple Music",
+          "description": null,
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#FA2D48",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1635,
+                "ARMEABI_V7A": 1635,
+                "X86_64": 1635,
+                "X86": 1635
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

@@ -1,3 +1,9 @@
+## [1.13.0-dev.3](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Apple Music:** Allow Apple Music media to be controlled by other apps (like Key Mapper) ([6f63b82](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/6f63b82f2eb183a878b49fb2bb87b46529788767))
+
 ## [1.13.0-dev.2](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-26)
 
 ### 🐛 Bug Fixes
